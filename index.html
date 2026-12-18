@@ -268,7 +268,7 @@ body{padding-bottom:var(--barh)}
 .speaking-hl{background:color-mix(in srgb,var(--accent) 25%,transparent)}
 
 @property --hue{syntax:"<number>";inherits:false;initial-value:0}
-.name{--name-l:72%;color:hsl(var(--hue) 85% var(--name-l));animation:name-hue 24s linear infinite}
+.name{--name-l:72%;color:hsl(var(--hue) 85% var(--name-l));animation:name-hue 12s linear infinite}
 :root[data-theme="light"] .name{--name-l:38%}
 :root[data-theme="mono"] .name,:root[data-theme="contrast"] .name{animation:none;color:var(--text)}
 @keyframes name-hue{to{--hue:360}}
@@ -282,12 +282,6 @@ body{padding-bottom:var(--barh)}
     <div class="a-sec">
       <h3>Magnify</h3>
       <div class="a-row"><button type="button" id="z-out" aria-label="Make text smaller">A−</button><output id="z-val" aria-live="polite">100%</output><button type="button" id="z-in" aria-label="Make text larger">A+</button><button type="button" class="a-link" id="z-reset">Reset</button></div>
-    </div>
-    <div class="a-sec" id="a-speech">
-      <h3>Read aloud</h3>
-      <div class="a-row"><button type="button" id="s-play">Read this tab</button><button type="button" id="s-pause" disabled="">Pause</button><button type="button" id="s-stop" disabled="">Stop</button></div>
-      <label class="a-inline">Speed <select id="s-rate"><option value="0.8">Slow</option><option value="1" selected="">Normal</option><option value="1.25">Fast</option></select></label>
-      <p class="a-note" id="s-note">To read only part of the page, select that text first.</p>
     </div>
     <div class="a-sec">
       <h3>Translate</h3>
@@ -579,31 +573,6 @@ body{padding-bottom:var(--barh)}
     document.getElementById('z-reset').addEventListener('click',function(){setZ(0,true);});
     setZ(parseInt(load('zoom')||'0',10)||0,false);
 
-    var synth=window.speechSynthesis, sp=document.getElementById('s-play'), sPause=document.getElementById('s-pause'), sStop=document.getElementById('s-stop'), rate=document.getElementById('s-rate'), queue=[], speaking=false;
-    if(!synth||!window.SpeechSynthesisUtterance){document.getElementById('a-speech').hidden=true;}
-    else{
-      var r0=load('rate');if(r0)rate.value=r0;rate.addEventListener('change',function(){save('rate',rate.value);});
-      function chunks(t){var out=[],cur='';t.replace(/\s+/g,' ').split(/(?<=[.!?:;])\s+/).forEach(function(s){if((cur+' '+s).length>220&&cur){out.push(cur);cur=s;}else cur=cur?cur+' '+s:s;});if(cur)out.push(cur);return out;}
-      function textToRead(){
-        var sel=String(getSelection()||'').trim(); if(sel) return sel;
-        var sec=document.querySelector('main > section.active')||document.querySelector('main');
-        var c=sec.cloneNode(true);[].slice.call(c.querySelectorAll('[aria-hidden="true"],details:not([open]) > p,.num,code')).forEach(function(n){n.remove();});
-        [].slice.call(c.querySelectorAll('h2,h3,h4,p,li,dt,dd,.step,.when,.lane,.trie,summary')).forEach(function(n){n.insertAdjacentText('beforeend','. ');});
-        return c.textContent.replace(/\.\s*\./g,'.');
-      }
-      function next(){
-        if(!queue.length){stopS();return;}
-        var u=new SpeechSynthesisUtterance(queue.shift());u.rate=parseFloat(rate.value)||1;u.lang=document.documentElement.lang||'en';
-        u.onend=function(){if(speaking)next();};u.onerror=function(){if(speaking)next();};synth.speak(u);
-      }
-      function stopS(){speaking=false;queue=[];try{synth.cancel();}catch(e){}sp.disabled=false;sPause.disabled=true;sStop.disabled=true;sPause.textContent='Pause';}
-      sp.addEventListener('click',function(){stopS();queue=chunks(textToRead());if(!queue.length)return;speaking=true;sp.disabled=true;sPause.disabled=false;sStop.disabled=false;next();});
-      sPause.addEventListener('click',function(){if(synth.paused){synth.resume();sPause.textContent='Pause';}else{synth.pause();sPause.textContent='Resume';}});
-      sStop.addEventListener('click',stopS);
-      window.addEventListener('pagehide',stopS);
-      links.forEach(function(l){l.addEventListener('click',function(){if(speaking)stopS();});});
-    }
-
     var tl=document.getElementById('t-lang'), tn=document.getElementById('t-note');
     var l0=load('tlang');if(l0)tl.value=l0;
     document.getElementById('t-go').addEventListener('click',function(){
@@ -613,7 +582,7 @@ body{padding-bottom:var(--barh)}
     });
 
     document.getElementById('a-reset-all').addEventListener('click',function(){
-      setZ(0,true);if(synth)try{synth.cancel();}catch(e){}
+      setZ(0,true);
       cText.value=DEFAULT.text;cBg.value=DEFAULT.bg;try{localStorage.removeItem('colors');}catch(e){}
       setMode('dark');
     });
@@ -787,7 +756,7 @@ body{padding-bottom:var(--barh)}
       copy.removeAttribute('data-theme');copy.removeAttribute('style');copy.removeAttribute('data-edit');
       [].slice.call(copy.querySelectorAll('.toc a')).forEach(function(a){a.classList.remove('on');a.removeAttribute('aria-current');if(!a.getAttribute('class'))a.removeAttribute('class');});
       [].slice.call(copy.querySelectorAll('.modes button')).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode==='dark'));});
-      var mx=copy.querySelector('#mixer');if(mx)mx.setAttribute('hidden','');var ap=copy.querySelector('#a11y-panel');if(ap)ap.setAttribute('hidden','');var ab=copy.querySelector('#a11y-btn');if(ab)ab.setAttribute('aria-expanded','false');var zv2=copy.querySelector('#z-val');if(zv2)zv2.textContent='100%';[].slice.call(copy.querySelectorAll('#a11y button:disabled')).forEach(function(b){if(b.id!=='s-pause'&&b.id!=='s-stop')b.removeAttribute('disabled');});var spn=copy.querySelector('#a-speech');if(spn)spn.removeAttribute('hidden');
+      var mx=copy.querySelector('#mixer');if(mx)mx.setAttribute('hidden','');var ap=copy.querySelector('#a11y-panel');if(ap)ap.setAttribute('hidden','');var ab=copy.querySelector('#a11y-btn');if(ab)ab.setAttribute('aria-expanded','false');var zv2=copy.querySelector('#z-val');if(zv2)zv2.textContent='100%';[].slice.call(copy.querySelectorAll('#a11y button:disabled')).forEach(function(b){b.removeAttribute('disabled');});
       var mu=copy.querySelector('#music');if(mu){mu.classList.remove('open','playing');var stg=mu.querySelector('.m-stage');if(stg){stg.removeAttribute('style');stg.classList.remove('dragging');var pl=stg.querySelector('#m-player');if(pl)pl.outerHTML='<div id="m-player"></div>';}var tt=mu.querySelector('#m-title');if(tt)tt.textContent=(mu.getAttribute('data-yt-list')||(mu.getAttribute('data-yt-video')||'').indexOf(',')>-1)?'Play my playlist':'Play my song';}
       [].slice.call(copy.querySelectorAll('script[src]')).forEach(function(n){n.remove();});
       [].slice.call(copy.querySelectorAll('details[open]')).forEach(function(d){d.removeAttribute('open');});
