@@ -27,7 +27,7 @@ p{margin:0 0 16px}
 
 .layout{padding:0 56px 0 48px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:80px}
 
-aside{position:sticky;top:var(--barh);align-self:start;height:calc(100vh - var(--barh));overflow-y:auto;padding:72px 0 40px;display:flex;flex-direction:column}
+aside{position:sticky;top:0;align-self:start;height:calc(100vh - var(--barh));overflow-y:auto;padding:72px 0 40px;display:flex;flex-direction:column}
 .name{font-size:2.4rem;font-weight:700;line-height:1.1;margin:0 0 10px;letter-spacing:-.01em}
 .title{font-family:var(--sans);font-size:15px;color:var(--muted);margin:0 0 28px}
 .intro p{font-size:17px}
@@ -126,7 +126,7 @@ dl.bg dd.todo-award{color:var(--faint);font-style:italic}
   .name{margin-top:48px}
   .intro:empty,.intro:has(> p:only-child > br:only-child){display:none}
   .side-foot{order:1}
-  aside nav{order:2;position:sticky;top:var(--barh);z-index:5;background:var(--bg);padding-top:6px}
+  aside nav{order:2;position:sticky;top:0;z-index:5;background:var(--bg);padding-top:6px}
   main{order:3}
   .side-foot{margin-top:8px}
   main{padding-top:24px}
@@ -141,8 +141,8 @@ html.editing [contenteditable="true"]{outline:1px dashed transparent;outline-off
 html.editing [contenteditable="true"]:hover{outline-color:var(--line)}
 html.editing [contenteditable="true"]:focus{outline:1px solid var(--text)}
 html.editing{scroll-padding-bottom:90px}
-html.editing body{padding-bottom:90px}
-.editbar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 32px);padding:10px 14px;background:#f4f4f4;color:#111;border:1px solid #cfcfcf;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-family:var(--sans);font-size:14px;line-height:1.3}
+html.editing body{padding-bottom:calc(90px + var(--barh))}
+.editbar{position:fixed;left:50%;bottom:calc(20px + var(--barh));transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 32px);padding:10px 14px;background:#f4f4f4;color:#111;border:1px solid #cfcfcf;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-family:var(--sans);font-size:14px;line-height:1.3}
 .editbar span{color:#555}
 .editbar span b{color:#111;font-weight:600}
 .editbar button{font:inherit;cursor:pointer;border-radius:5px;padding:6px 12px;border:1px solid #bdbdbd;background:#fff;color:#111}
@@ -201,8 +201,8 @@ html.editing body{padding-bottom:90px}
 }
 
 :root{--barh:0px}
-body{padding-top:var(--barh)}
-.music{position:fixed;top:0;left:0;right:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--rule);font-family:var(--sans);font-size:14px;color:var(--text)}
+body{padding-bottom:var(--barh)}
+.music{position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--bg);border-top:1px solid var(--rule);font-family:var(--sans);font-size:14px;color:var(--text)}
 .music[hidden]{display:none}
 .music-row{display:flex;align-items:center;gap:12px;height:48px;padding:0 48px}
 .m-btn{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:border-color .2s,transform .2s}
@@ -218,10 +218,10 @@ body{padding-top:var(--barh)}
 .m-close:hover{color:var(--text)}
 .music:not(.open) .m-when-open{display:none}
 .music:not(.is-list) .m-list-only{display:none}
-.m-stage{display:none;padding:0 48px 14px}
+.m-stage{display:none;position:absolute;right:48px;bottom:calc(100% + 12px);padding:8px;background:var(--bg);border:1px solid var(--rule);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .music.open .m-stage{display:block}
-.m-stage iframe,#m-player{display:block;width:356px;max-width:100%;height:200px;border:0;border-radius:6px;background:var(--panel)}
-@media (max-width:900px){.music-row{padding:0 20px}.m-stage{padding:0 20px 12px}}
+.m-stage iframe,#m-player{display:block;width:356px;max-width:calc(100vw - 42px);height:200px;border:0;border-radius:6px;background:var(--panel)}
+@media (max-width:900px){.music-row{padding:0 20px}.m-stage{right:12px}}
 @media (prefers-reduced-motion:reduce){.m-btn{transition:none}}
 </style>
 </head>
