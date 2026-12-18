@@ -584,6 +584,13 @@ body{padding-bottom:var(--barh)}
     cText.value=DEFAULT.text;cBg.value=DEFAULT.bg;applyCustom();
   });
   var links=[].slice.call(document.querySelectorAll('.toc a'));
+  links.forEach(function(l,i){if(i<3)l.setAttribute('aria-keyshortcuts',String(i+1));});
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+    var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+    var i='123'.indexOf(e.key);if(i<0||!links[i])return;
+    e.preventDefault();links[i].click();links[i].focus({preventScroll:true});
+  });
   var sections=[].slice.call(document.querySelectorAll('main > section'));
   var ids=sections.map(function(x){return x.id;});
   root.classList.add('tabs');
