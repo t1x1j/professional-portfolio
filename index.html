@@ -114,7 +114,6 @@ dl.bg div:last-child{border-bottom:1px solid var(--rule)}
 dl.bg dt{font-family:var(--sans);font-size:14px;color:var(--faint);padding-top:3px}
 dl.bg dd{margin:0}
 dl.bg dd.todo-award{color:var(--faint);font-style:italic}
-.updates li.todo-date time{color:#e5484d;font-style:italic}
 
 @media (max-width:1200px){
   .pair{grid-template-columns:1fr;gap:0}
@@ -325,9 +324,7 @@ body{padding-bottom:var(--barh)}
 <aside>
   <h1 class="name">Luke Beard</h1>
   <p class="title">Associate Software Engineer, ASRC Federal</p>
-  <div class="intro">
-    <p><br></p>
-  </div>
+  <div class="intro"><p>I am extremely excited to begin my career as a software engineer and contribute to something mission-critical and meaningful.</p></div>
   <p class="side-link"><a href="https://www.linkedin.com/in/rdqd5hcyxili/">LinkedIn</a></p>
   <nav>
     <ul class="toc">
@@ -370,7 +367,7 @@ body{padding-bottom:var(--barh)}
     <div class="entry">
       <div class="when">2025 to 2026</div>
       <div>
-        <h3>Student Researcher</h3>
+        <h3>Undergraduate Researcher</h3>
         <p class="org">Advanced Cyber Systems and Usable Security (ACSUS) Lab, Rowan University, with Dr. Nikolay Ivanov</p>
         <p>Designed, deployed, and measured DarkChain on the Ethereum Sepolia testnet. First author on two IEEE conference papers about it.</p>
       </div>
@@ -400,8 +397,8 @@ body{padding-bottom:var(--barh)}
 <section id="research" class="panel">
   <div class="block" id="research-notes">
     <h2>Research</h2>
-    <p class="lead">My undergraduate research was on how smart contracts could be used to irrevocably pollute the Ethereum blockchain with easily indexed, accessible, and immutable content. This work resulted in two first-author papers, presented at IEEE conferences in Canada and the United States.</p><p>Even though I've worked on this topic for over a year, I still explain it differently every time: too many words, too few words, or making my work sound less important than it is. It's not groundbreaking, market-exploding, or trust-annihilating work, but it is timely, and in my eyes it's a real issue.</p>
-    <p>The architecture I built is called DarkChain (like the dark web, or, as a fellow conference attendee suggested, a dark blockchain). It's a set of three Ethereum smart contracts that split up the work and the storage, so there's no single point that can be taken down. One contract stores file content in hexadecimal along with a few identifiers, like the file's MIME type and the number of parts the data was split into. A second contract stores the general category, or "tag," that those data contracts make up. A third serves as the master catalog and holds the addresses of those tag contracts.</p>
+    <p class="lead">My undergraduate research was on how smart contracts could be used to irrevocably pollute the Ethereum blockchain with easily indexed, accessible, and immutable content. My research was conducted over 2 semesters, both with a full course load, and it resulted in two first-author IEEE papers presented at an international conference and a domestic conference.</p><p>Even though I've worked on this topic for over a year, I still explain it differently every time: too many words, too few words, or making my work sound less important than it is. It's not groundbreaking, market-exploding, or trust-annihilating work, but it is timely, and in my eyes it's a real issue.</p>
+    <p>The architecture I built is called DarkChain (like the dark web, or, as a fellow conference attendee suggested, a dark blockchain). It's a set of three Ethereum smart contracts that split up the work and the storage, so there's no single point that can be taken down. One contract stores file content in hexadecimal along with a few identifiers, like the file's MIME type and the number of parts the data was split into. A second contract stores the general category, or "tag," that those data contracts make up and the address associated with that contract. A third serves as the master catalog and holds the addresses of those tag contracts.</p>
     <figure class="arch" aria-label="Diagram of DarkChain's three contract tiers and how they are deployed and read">
       <div class="lane write"><span><b>Deployment</b> (one time, paid in gas by the deployer)</span><span class="rail" aria-hidden="true"></span></div>
       <div class="flow">
@@ -428,7 +425,7 @@ body{padding-bottom:var(--barh)}
     </figure>
 
     <p>On the Sepolia testnet, the marginal cost of storing data was approximately $1.18 per kilobyte, paid once at deployment. Retrieving a single-chunk file took under one second and required no wallet or gas. A 1.177 MB file took approximately 15 seconds to reconstruct with a sequential retriever.</p>
-    <p>The PST paper describes the architecture. The CNS paper measures deployment cost and retrieval time, explains why EIP-170, EIP-3860, EIP-4444, and EIP-4844 do not prevent this kind of storage, and evaluates possible defenses.</p>
+    <p>The PST paper describes the architecture. The CNS paper measures deployment cost and retrieval time, explains why EIP-170, EIP-3860, EIP-4444, and EIP-4844 do not prevent this kind of storage, and evaluates possible defenses.</p><p>The PST paper focused on the architecture of DarkChain, and the CNS paper focused on the measured results and what effect an actual deployment of this system could have on not only the cryptocurrency ecosystem, but the entire financial market as a whole.</p><p>Under the guidance of my advisor, Dr. Ivanov, I researched the problem, designed and implemented the contracts and retrieval scripts, conducted extensive testing measuring gas limits, data upload limits, and retrieval times, among a whole mess of other metrics.&nbsp;</p>
     <p>I researched the problem, designed and implemented the contracts and retrieval scripts, tested them on the Sepolia testnet, and wrote both papers as first author.</p>
   </div>
   <div class="block" id="papers">
