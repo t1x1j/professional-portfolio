@@ -114,6 +114,7 @@ dl.bg div:last-child{border-bottom:1px solid var(--rule)}
 dl.bg dt{font-family:var(--sans);font-size:14px;color:var(--faint);padding-top:3px}
 dl.bg dd{margin:0}
 dl.bg dd.todo-award{color:var(--faint);font-style:italic}
+.updates li.todo-date time{color:#e5484d;font-style:italic}
 
 @media (max-width:1200px){
   .pair{grid-template-columns:1fr;gap:0}
@@ -270,16 +271,16 @@ body{padding-bottom:var(--barh)}
 </head>
 <body>
 <div class="a11y" id="a11y">
-  <button type="button" class="a11y-btn" id="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" ><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10.25"/><circle cx="12" cy="6.9" r="1.35" fill="currentColor" stroke="none"/><path d="M6.6 9.6c1.8.55 3.6.8 5.4.8s3.6-.25 5.4-.8"/><path d="M12 10.4v3.6"/><path d="M9.2 18.4 12 14l2.8 4.4"/></svg><span>Accessibility</span></button>
-  <div class="a11y-panel" id="a11y-panel" role="dialog" aria-label="Accessibility options" hidden>
+  <button type="button" class="a11y-btn" id="a11y-btn" aria-expanded="false" aria-controls="a11y-panel"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10.25"></circle><circle cx="12" cy="6.9" r="1.35" fill="currentColor" stroke="none"></circle><path d="M6.6 9.6c1.8.55 3.6.8 5.4.8s3.6-.25 5.4-.8"></path><path d="M12 10.4v3.6"></path><path d="M9.2 18.4 12 14l2.8 4.4"></path></svg><span>Accessibility</span></button>
+  <div class="a11y-panel" id="a11y-panel" role="dialog" aria-label="Accessibility options" hidden="">
     <div class="a-sec">
       <h3>Magnify</h3>
-      <div class="a-row"><button type="button" id="z-out" aria-label="Make text smaller">A&#8722;</button><output id="z-val" aria-live="polite">100%</output><button type="button" id="z-in" aria-label="Make text larger">A+</button><button type="button" class="a-link" id="z-reset">Reset</button></div>
+      <div class="a-row"><button type="button" id="z-out" aria-label="Make text smaller">A−</button><output id="z-val" aria-live="polite">100%</output><button type="button" id="z-in" aria-label="Make text larger">A+</button><button type="button" class="a-link" id="z-reset">Reset</button></div>
     </div>
     <div class="a-sec" id="a-speech">
       <h3>Read aloud</h3>
-      <div class="a-row"><button type="button" id="s-play">Read this tab</button><button type="button" id="s-pause" disabled>Pause</button><button type="button" id="s-stop" disabled>Stop</button></div>
-      <label class="a-inline">Speed <select id="s-rate"><option value="0.8">Slow</option><option value="1" selected>Normal</option><option value="1.25">Fast</option></select></label>
+      <div class="a-row"><button type="button" id="s-play">Read this tab</button><button type="button" id="s-pause" disabled="">Pause</button><button type="button" id="s-stop" disabled="">Stop</button></div>
+      <label class="a-inline">Speed <select id="s-rate"><option value="0.8">Slow</option><option value="1" selected="">Normal</option><option value="1.25">Fast</option></select></label>
       <p class="a-note" id="s-note">To read only part of the page, select that text first.</p>
     </div>
     <div class="a-sec">
@@ -327,7 +328,7 @@ body{padding-bottom:var(--barh)}
   <div class="intro">
     <p><br></p>
   </div>
-  <p class="side-link"><a href="https://www.linkedin.com/in/YOUR-HANDLE">LinkedIn</a></p>
+  <p class="side-link"><a href="https://www.linkedin.com/in/rdqd5hcyxili/">LinkedIn</a></p>
   <nav>
     <ul class="toc">
       <li><a href="#about"><span>About</span></a></li>
@@ -343,8 +344,9 @@ body{padding-bottom:var(--barh)}
   <div class="pair">
   <div class="block" id="about-me">
     <h2>About</h2>
-    <p>I am a twice-published cybersecurity researcher and an Associate Software Engineer at ASRC Federal. I enjoy working on meaningful projects and contributing to something I believe in, like my research on cryptocurrency and my work supporting the U.S. Navy.&nbsp;</p>
-    <p>Outside of work, I'm an avid guitar player, animal lover, and I play all sorts of RPGs and FPS games. My favorite game series' are Fallout and The Elder Scrolls. Click on the little play button at the bottom of my page to hear some songs I've been into lately!</p>
+    <p>I am a twice-published cybersecurity researcher and an Associate Software Engineer at ASRC Federal. I enjoy working on meaningful projects and contributing to something I believe in, like my research on cryptocurrency and my work supporting the U.S. Navy.</p>
+    <p>Outside of work, I'm an avid guitar player and animal lover, and I play all sorts of RPGs and FPS games. My favorite game series are Fallout and The Elder Scrolls. Click the play button at the bottom of the page to hear some songs I've been into lately!</p>
+    <p>Open the Updates tab under my name to see what I've been up to, or the Research tab to learn more about my Ethereum research.</p>
   </div>
   <div class="block" id="background">
     <h2>Background</h2>
@@ -380,18 +382,26 @@ body{padding-bottom:var(--barh)}
   <h2>Updates</h2>
   <!-- UPDATES: newest first. To add one, copy a <li> block and change the date and text. -->
   <ol class="updates">
+    <li><time datetime="2026-12">Dec 2026</time><p>Graduated from Rowan University with a B.S. in Computer Science.</p></li>
+    <li><time datetime="2026-12">Dec 2026</time><p>Was named a Computer Science Research Ambassador at Rowan University for Fall 2026.</p></li>
     <li><time datetime="2026-11">Nov 2026</time><p>“Indexed and Inevictable” is now on <a href="https://doi.org/10.1109/CNS69863.2026.11720897">IEEE Xplore</a>.</p></li>
     <li><time datetime="2026-10">Oct 2026</time><p>Accepted an offer to join ASRC Federal as an Associate Software Engineer.</p></li>
     <li><time datetime="2026-09">Sep 2026</time><p>Presented “Indexed and Inevictable” at IEEE CNS 2026 in Newark, Delaware.</p></li>
     <li><time datetime="2026-08">Aug 2026</time><p>Presented “DarkChain” at IEEE PST 2026 in Ottawa, Ontario.</p></li>
+    <li><time datetime="2026-07">July 2026</time><p>“Indexed and Inevictable” was accepted to IEEE CNS 2026, which had a 27.3% acceptance rate.</p></li>
+    <li><time datetime="2026-06">June 2026</time><p>“DarkChain” was accepted to IEEE PST 2026, which had a 23.3% acceptance rate.</p></li>
+    <li><time datetime="2026-04">April 2026</time><p>Submitted “Indexed and Inevictable” to IEEE CNS 2026.</p></li>
+    <li><time datetime="2026-04">April 2026</time><p>Submitted “DarkChain” to IEEE PST 2026.</p></li>
+    <li><time datetime="2025-12">Dec 2025</time><p>Was named a Computer Science Research Ambassador at Rowan University for Fall 2025.</p></li>
+    <li><time datetime="2025-09">Sep 2025</time><p>Joined the <a href="https://acsuslab.org">Advanced Cyber Systems and Usable Security (ACSUS) Lab</a> at Rowan University under Dr. Ivanov as an Undergraduate Researcher.</p></li>
   </ol>
 </section>
 
 <section id="research" class="panel">
   <div class="block" id="research-notes">
     <h2>Research</h2>
-    <p class="lead">My undergraduate research was on how smart contracts could be used to irrevocably pollute the Ethereum blockchain with easily indexed, accessible, and immutable content. The result of this work was 2 first-author papers presented both internationally and domestically at IEEE conferences.&nbsp;</p><p>Even though I've worked on this topic for over a year, I always find myself saying what I did differently. Too many words, too little words, or realizing that I've been misrepresenting my work as not important enough. It's not groundbreaking, market-exploding, and trust-annihilating work, but it is timely and a real issue in my eyes.</p>
-    <p>The architecture I built was called DarkChain (like the dark web or, like a fellow conference attendee suggested, like a dark blockchain). It's a set of three Ethereum smart contracts that distribute the work and storage so there's no one pain point that can be attempt to be triaged. One contract stores file content in hexadecimal format with a few identifiers like the desired MIME type and the amount of parts that data was split into, one contract stores the general category or "tag" that those data contracts can make up, and another contract serves as the master catalog that holds the addresses of those tag contracts.&nbsp;</p>
+    <p class="lead">My undergraduate research was on how smart contracts could be used to irrevocably pollute the Ethereum blockchain with easily indexed, accessible, and immutable content. This work resulted in two first-author papers, presented at IEEE conferences in Canada and the United States.</p><p>Even though I've worked on this topic for over a year, I still explain it differently every time: too many words, too few words, or making my work sound less important than it is. It's not groundbreaking, market-exploding, or trust-annihilating work, but it is timely, and in my eyes it's a real issue.</p>
+    <p>The architecture I built is called DarkChain (like the dark web, or, as a fellow conference attendee suggested, a dark blockchain). It's a set of three Ethereum smart contracts that split up the work and the storage, so there's no single point that can be taken down. One contract stores file content in hexadecimal along with a few identifiers, like the file's MIME type and the number of parts the data was split into. A second contract stores the general category, or "tag," that those data contracts make up. A third serves as the master catalog and holds the addresses of those tag contracts.</p>
     <figure class="arch" aria-label="Diagram of DarkChain's three contract tiers and how they are deployed and read">
       <div class="lane write"><span><b>Deployment</b> (one time, paid in gas by the deployer)</span><span class="rail" aria-hidden="true"></span></div>
       <div class="flow">
@@ -765,7 +775,7 @@ body{padding-bottom:var(--barh)}
       [].slice.call(copy.querySelectorAll('.updates time')).forEach(function(t){
         var m=t.textContent.trim().match(/^([A-Za-z]{3})[a-z]*\.? (\d{4})$/);
         var idx=m?['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(m[1].toLowerCase()):-1;
-        if(idx>-1)t.setAttribute('datetime',m[2]+'-'+String(idx+1).padStart(2,'0'));
+        if(idx>-1){t.setAttribute('datetime',m[2]+'-'+String(idx+1).padStart(2,'0'));var li2=t.closest('li');if(li2){li2.classList.remove('todo-date');if(!li2.getAttribute('class'))li2.removeAttribute('class');}}
       });
       copy.classList.remove('editing');copy.classList.remove('tabs');
       [].slice.call(copy.querySelectorAll('main > section')).forEach(function(x){x.classList.remove('active');if(!x.getAttribute('class'))x.removeAttribute('class');});
@@ -790,6 +800,8 @@ body{padding-bottom:var(--barh)}
   }
 })();
 </script>
+
+
 
 
 
