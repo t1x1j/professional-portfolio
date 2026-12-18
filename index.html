@@ -261,7 +261,6 @@ body{padding-bottom:var(--barh)}
 .m-stage.dragging iframe{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.m-btn{transition:none}}
 
-#dimmer{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:55;transition:opacity .15s}
 #b-range{flex:1;accent-color:#111}
 .a11y{position:fixed;top:16px;right:16px;z-index:60;font-family:var(--sans);font-size:14px;line-height:1.4}
 .a11y-btn{height:42px;padding:0 16px 0 10px;gap:8px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s,border-color .2s}
@@ -299,13 +298,12 @@ body{padding-bottom:var(--barh)}
 </style>
 </head>
 <body>
-<div id="dimmer" aria-hidden="true"></div>
 <div class="a11y" id="a11y">
   <button type="button" class="a11y-btn" id="a11y-btn" aria-expanded="false" aria-controls="a11y-panel"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10.25"></circle><circle cx="12" cy="6.9" r="1.35" fill="currentColor" stroke="none"></circle><path d="M6.6 9.6c1.8.55 3.6.8 5.4.8s3.6-.25 5.4-.8"></path><path d="M12 10.4v3.6"></path><path d="M9.2 18.4 12 14l2.8 4.4"></path></svg><span>Accessibility</span></button>
   <div class="a11y-panel" id="a11y-panel" role="dialog" aria-label="Accessibility options" hidden="">
     <div class="a-sec">
-      <h3>Brightness</h3>
-      <div class="a-row"><input type="range" id="b-range" min="35" max="100" step="5" value="100" aria-label="Screen brightness"><output id="b-val" aria-live="polite">100%</output></div>
+      <h3>Background brightness</h3>
+      <div class="a-row"><input type="range" id="b-range" min="35" max="100" step="5" value="100" aria-label="Background brightness"><output id="b-val" aria-live="polite">100%</output></div>
     </div>
     <div class="a-sec">
       <h3>Magnify</h3>
@@ -528,6 +526,7 @@ body{padding-bottom:var(--barh)}
   function applyCustom(){
     root.style.setProperty('--text',cText.value);
     root.style.setProperty('--bg',cBg.value);
+    if(typeof applyBg==='function')applyBg();
     save('colors',JSON.stringify({text:cText.value,bg:cBg.value}));
     showRatio();
   }
@@ -540,7 +539,22 @@ body{padding-bottom:var(--barh)}
     mixer.hidden=m!=='custom';
     buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m));});
     save('mode',m);
+    applyBg();
   }
+  var BR=100;
+  function hex2(n){return ('0'+Math.round(n).toString(16)).slice(-2);}
+  function toHex(c){c=c.trim();if(c[0]==='#'&&c.length===4)c='#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];if(c[0]==='#')return c;var m=c.match(/\d+(\.\d+)?/g);return m?'#'+hex2(+m[0])+hex2(+m[1])+hex2(+m[2]):'#000000';}
+  function dimHex(h,v){return '#'+[1,3,5].map(function(i){return hex2(parseInt(h.substr(i,2),16)*v/100);}).join('');}
+  function applyBg(){
+    var custom=!root.hasAttribute('data-theme')&&mixer&&!mixer.hidden;
+    if(custom)root.style.setProperty('--bg',cBg.value);else root.style.removeProperty('--bg');
+    var cs=getComputedStyle(root),base=toHex(cs.getPropertyValue('--bg')),txt=toHex(cs.getPropertyValue('--text'));
+    var floor=100;while(base!=='#000000'&&floor>35&&contrast(dimHex(base,floor-5),txt)>=4.5)floor-=5;
+    var v=Math.max(BR,floor);
+    if(v<100)root.style.setProperty('--bg',dimHex(base,v));
+    if(window.__bgUI)window.__bgUI(v,floor);
+  }
+  window.__setBg=function(v){BR=v;applyBg();};
 
   try{
     var saved=JSON.parse(load('colors')||'null');
@@ -605,8 +619,9 @@ body{padding-bottom:var(--barh)}
     document.getElementById('z-out').addEventListener('click',function(){setZ(zi-1,true);});
     document.getElementById('z-reset').addEventListener('click',function(){setZ(0,true);});
     setZ(parseInt(load('zoom')||'0',10)||0,false);
-    var bR=document.getElementById('b-range'),bV=document.getElementById('b-val'),dim=document.getElementById('dimmer');
-    function setB(v,store){v=Math.max(35,Math.min(100,v|0));bR.value=v;bV.textContent=v+'%';dim.style.opacity=String((100-v)/100);if(store)save('bright',String(v));}
+    var bR=document.getElementById('b-range'),bV=document.getElementById('b-val');
+    window.__bgUI=function(v,floor){bR.min=floor;bR.disabled=floor>=100;bR.value=v;bV.textContent=floor>=100?'Max':v+'%';};
+    function setB(v,store){v=Math.max(35,Math.min(100,v|0));window.__setBg(v);if(store)save('bright',String(v));}
     bR.addEventListener('input',function(){setB(parseInt(bR.value,10),true);});
     setB(parseInt(load('bright')||'100',10)||100,false);
 
@@ -790,7 +805,7 @@ body{padding-bottom:var(--barh)}
       [].slice.call(copy.querySelectorAll('main > section')).forEach(function(x){x.classList.remove('active');if(!x.getAttribute('class'))x.removeAttribute('class');});
       [].slice.call(copy.querySelectorAll('main h2[tabindex]')).forEach(function(h){h.removeAttribute('tabindex');});
       if(!copy.getAttribute('class'))copy.removeAttribute('class');
-      copy.removeAttribute('data-theme');var dm=copy.querySelector('#dimmer');if(dm)dm.removeAttribute('style');var br=copy.querySelector('#b-range');if(br)br.setAttribute('value','100');var bo=copy.querySelector('#b-val');if(bo)bo.textContent='100%';copy.removeAttribute('style');copy.removeAttribute('data-edit');
+      copy.removeAttribute('data-theme');var br=copy.querySelector('#b-range');if(br)br.setAttribute('value','100');var bo=copy.querySelector('#b-val');if(bo)bo.textContent='100%';copy.removeAttribute('style');copy.removeAttribute('data-edit');
       [].slice.call(copy.querySelectorAll('.toc a')).forEach(function(a){a.classList.remove('on');a.removeAttribute('aria-current');if(!a.getAttribute('class'))a.removeAttribute('class');});
       [].slice.call(copy.querySelectorAll('.modes button')).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode==='cream'));});
       var mx=copy.querySelector('#mixer');if(mx)mx.setAttribute('hidden','');var ap=copy.querySelector('#a11y-panel');if(ap)ap.setAttribute('hidden','');var ab=copy.querySelector('#a11y-btn');if(ab)ab.setAttribute('aria-expanded','false');var zv2=copy.querySelector('#z-val');if(zv2)zv2.textContent='100%';[].slice.call(copy.querySelectorAll('#a11y button:disabled')).forEach(function(b){b.removeAttribute('disabled');});
