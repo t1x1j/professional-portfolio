@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luke Beard</title>
+<meta name="description" content="Luke Beard, software engineer. Associate Software Engineer at ASRC Federal. First author of two IEEE papers on Ethereum security.">
+<style>
+:root{
+  --bg:#000000;
+  --text:#f2f2f2;
+  --muted:color-mix(in srgb,var(--text) 70%,var(--bg));
+  --faint:color-mix(in srgb,var(--text) 55%,var(--bg));
+  --rule:color-mix(in srgb,var(--text) 18%,var(--bg));
+  --panel:color-mix(in srgb,var(--text) 7%,var(--bg));
+  --line:color-mix(in srgb,var(--text) 45%,var(--bg));
+  --hover:var(--text);
+  --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+:root[data-theme="light"]{--bg:#ffffff;--text:#111111}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--serif);font-size:18px;line-height:1.6}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--hover);text-decoration-color:var(--hover)}
+p{margin:0 0 16px}
+
+.layout{padding:0 56px 0 48px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:80px}
+
+aside{position:sticky;top:var(--barh);align-self:start;height:calc(100vh - var(--barh));overflow-y:auto;padding:72px 0 40px;display:flex;flex-direction:column}
+.name{font-size:2.4rem;font-weight:700;line-height:1.1;margin:0 0 10px;letter-spacing:-.01em}
+.title{font-family:var(--sans);font-size:15px;color:var(--muted);margin:0 0 28px}
+.intro p{font-size:17px}
+.toc{font-family:var(--sans);font-size:15px;list-style:none;margin:28px 0 0;padding:0}
+.toc li{margin:0}
+.toc a{display:flex;align-items:center;gap:12px;padding:8px 0;color:var(--faint);text-decoration:none;transition:color .25s,opacity .25s}
+.toc a::before{content:"";display:block;flex:none;width:16px;height:1px;background:currentColor;transition:width .35s cubic-bezier(.2,.8,.2,1),height .2s}
+.toc a span{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1),letter-spacing .35s cubic-bezier(.2,.8,.2,1)}
+.toc:hover a:not(:hover):not(.on){opacity:.45}
+.toc a:hover,.toc a:focus-visible{color:var(--text)}
+.toc a:hover::before,.toc a:focus-visible::before{width:36px}
+.toc a:hover span,.toc a:focus-visible span{transform:translateX(6px);letter-spacing:.02em}
+.toc a.on{color:var(--text);font-weight:600}
+.toc a.on::before{width:48px;height:2px}
+.toc a.on:hover::before{width:60px}
+@media (prefers-reduced-motion:reduce){.toc a,.toc a::before,.toc a span{transition:none}}
+.side-foot{margin-top:auto;font-family:var(--sans);font-size:15px}
+.modes{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.modes span{color:var(--faint)}
+.modes button{font:inherit;color:var(--faint);background:none;border:0;padding:0;cursor:pointer;text-decoration:none;text-underline-offset:4px}
+.modes button:hover{color:var(--text)}
+.modes button[aria-pressed="true"]{color:var(--text);text-decoration:underline;text-decoration-color:var(--line)}
+.mixer{margin-top:14px;padding:14px 16px;border:1px solid #cfcfcf;border-radius:6px;background:#f4f4f4;color:#111;font-family:var(--sans);font-size:14px;line-height:1.4}
+.mixer[hidden]{display:none}
+.mixer label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px}
+.mixer input[type=color]{width:44px;height:28px;padding:0;border:1px solid #bdbdbd;border-radius:4px;background:#fff;cursor:pointer}
+.mixer input[type=color]::-webkit-color-swatch-wrapper{padding:2px}
+.mixer input[type=color]::-webkit-color-swatch{border:0;border-radius:2px}
+.ratio{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #d9d9d9;padding-top:8px;margin-top:4px}
+.ratio b{font-weight:600;font-variant-numeric:tabular-nums}
+.ratio .grade{color:#555}
+.ratio .grade.fail{color:#b4232a;font-weight:600}
+.mixer .row{display:flex;gap:14px;margin-top:10px}
+.mixer .row button{font:inherit;color:#333;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:#aaa;text-underline-offset:3px}
+.mixer .row button:hover{color:#000}
+
+main{padding:72px 0 96px;min-width:0;max-width:1240px}
+section{padding:0 0 88px;scroll-margin-top:48px}
+section + section{padding-top:40px;border-top:2px solid var(--text)}
+.block{scroll-margin-top:32px}
+.block + .block,.pair + .block{margin-top:64px;padding-top:40px;border-top:2px solid var(--text)}
+.pair > .block + .block{margin-top:0;padding-top:0;border-top:0}
+.pair{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:start}
+#research-notes > p{max-width:860px}
+html.tabs main section{display:none;padding:0;border-top:0}
+html.tabs main section.active{display:block}
+html.tabs main{min-height:calc(100vh - 72px - var(--barh))}
+main h2:focus{outline:none}
+h2{font-family:var(--serif);font-size:1.75rem;font-weight:700;color:var(--text);margin:0 0 28px;line-height:1.2}
+.lead{font-size:1.3rem;line-height:1.5;margin:0 0 20px}
+
+.entry{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:22px 0;border-top:1px solid var(--rule)}
+.entry:last-child{border-bottom:1px solid var(--rule)}
+.when{font-family:var(--sans);font-size:14px;color:var(--faint);padding-top:4px;line-height:1.5}
+.entry h3{font-size:1.1rem;font-weight:700;margin:0 0 2px;line-height:1.35}
+.org{color:var(--muted);margin:0 0 10px}
+.entry p:last-child{margin-bottom:0}
+
+.paper h3{font-size:1.15rem;margin-bottom:8px}
+.cite{font-family:var(--sans);font-size:14px;color:var(--muted);line-height:1.55;margin:0 0 12px}
+.gist{margin:0 0 10px}
+details summary{font-family:var(--sans);font-size:14px;color:var(--faint);cursor:pointer;width:max-content}
+details summary:hover{color:var(--text)}
+details p{font-size:16px;line-height:1.65;color:var(--muted);margin:12px 0 0;padding:14px 18px;background:var(--panel);border-radius:4px}
+
+.draft{border:1px dashed var(--line);border-radius:6px;padding:16px 18px;color:var(--muted)}
+.draft p:last-child{margin-bottom:0}
+.updates{list-style:none;margin:0;padding:0}
+.updates li{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:14px 0;border-top:1px solid var(--rule)}
+.updates li:last-child{border-bottom:1px solid var(--rule)}
+.updates time{font-family:var(--sans);font-size:14px;color:var(--faint);padding-top:3px}
+.updates p{margin:0}
+dl.bg{margin:0}
+dl.bg div{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:14px 0;border-top:1px solid var(--rule)}
+dl.bg div:last-child{border-bottom:1px solid var(--rule)}
+dl.bg dt{font-family:var(--sans);font-size:14px;color:var(--faint);padding-top:3px}
+dl.bg dd{margin:0}
+dl.bg dd.todo-award{color:var(--faint);font-style:italic}
+
+@media (max-width:1200px){
+  .pair{grid-template-columns:1fr;gap:0}
+  .pair > .block + .block{margin-top:64px;padding-top:40px;border-top:2px solid var(--text)}
+}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:0;padding:0 20px}
+  aside{position:static;height:auto;padding:48px 0 8px}
+  .toc{display:flex;gap:4px 18px;overflow-x:auto;margin:20px 0 4px;padding:0 0 8px;border-bottom:1px solid var(--rule);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .toc::-webkit-scrollbar{display:none}
+  .toc li{flex:none}
+  .toc a{padding:6px 0;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-10px}
+  .toc a::before{display:none}
+  .toc a.on{border-bottom-color:var(--text)}
+  html.tabs main{min-height:0}
+  aside{display:contents}
+  aside > *{min-width:0;max-width:100%}
+  .name{margin-top:48px}
+  .intro:empty,.intro:has(> p:only-child > br:only-child){display:none}
+  .side-foot{order:1}
+  aside nav{order:2;position:sticky;top:var(--barh);z-index:5;background:var(--bg);padding-top:6px}
+  main{order:3}
+  .side-foot{margin-top:8px}
+  main{padding-top:24px}
+  .name{font-size:2rem}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .entry,dl.bg div,.updates li{grid-template-columns:1fr;gap:4px}
+  .lead{font-size:1.15rem}
+}
+html.editing [contenteditable="true"]{outline:1px dashed transparent;outline-offset:6px;border-radius:2px;transition:outline-color .15s}
+html.editing [contenteditable="true"]:hover{outline-color:var(--line)}
+html.editing [contenteditable="true"]:focus{outline:1px solid var(--text)}
+html.editing{scroll-padding-bottom:90px}
+html.editing body{padding-bottom:90px}
+.editbar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 32px);padding:10px 14px;background:#f4f4f4;color:#111;border:1px solid #cfcfcf;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-family:var(--sans);font-size:14px;line-height:1.3}
+.editbar span{color:#555}
+.editbar span b{color:#111;font-weight:600}
+.editbar button{font:inherit;cursor:pointer;border-radius:5px;padding:6px 12px;border:1px solid #bdbdbd;background:#fff;color:#111}
+.editbar button:hover{border-color:#888}
+.editbar button.primary{background:#111;color:#fff;border-color:#111}
+.editbar button.primary:hover{background:#333}
+.editbar .dirty{color:#b4232a}
+.editbar .spot{flex-basis:100%;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.editbar .spot[hidden]{display:none}
+.editbar .spot input{flex:1;min-width:220px;font:inherit;padding:6px 10px;border:1px solid #bdbdbd;border-radius:5px;background:#fff;color:#111}
+.editbar .spot-err{color:#b4232a;flex-basis:100%}
+
+.arch{margin:28px 0 32px;padding:22px 22px 18px;border:1px solid var(--rule);border-radius:8px;font-family:var(--sans);font-size:14px;line-height:1.45}
+.arch .lane{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}
+.arch .lane b{color:var(--text);font-weight:600}
+.arch .lane .rail{flex:1;height:0;border-top:1.5px solid var(--text);position:relative;min-width:40px}
+.arch .lane.read .rail{border-top-style:dashed}
+.arch .lane .rail::after{content:"";position:absolute;top:-6px;border:5.5px solid transparent}
+.arch .lane.write .rail::after{left:-2px;border-right:9px solid var(--text);border-left:0}
+.arch .lane.read .rail::after{right:-2px;border-left:9px solid var(--text);border-right:0}
+.arch .lane.write{margin-bottom:12px}
+.arch .lane.read{margin-top:12px}
+.arch .flow{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;grid-template-rows:auto auto auto;column-gap:0;row-gap:12px}
+.arch .tier{grid-row:1/4;display:grid;grid-template-rows:subgrid;row-gap:12px}
+.arch .t1{grid-column:1}.arch .t2{grid-column:3}.arch .t3{grid-column:5}
+.arch .link{grid-row:2;align-self:center;display:flex;justify-content:center;color:var(--text)}
+.arch .l1{grid-column:2}.arch .l2{grid-column:4}
+.arch .link svg{width:30px;height:14px;overflow:visible}
+.arch .step{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:13px}
+.arch .num{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--text);color:var(--text);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;margin-top:-1px}
+.arch .read .num{border-style:dashed}
+.arch .card{position:relative;padding:12px 12px 11px;border:1.5px solid var(--text);border-radius:6px;background:var(--bg);color:var(--text)}
+.arch .card h4{margin:0;font-family:var(--serif);font-size:1rem;font-weight:700}
+.arch .card code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:var(--faint);margin:1px 0 7px}
+.arch .card p{margin:0;font-size:13px;color:var(--muted);line-height:1.4}
+.arch .card.stack{box-shadow:4px 4px 0 -1.5px var(--bg),4px 4px 0 0 var(--text),8px 8px 0 -1.5px var(--bg),8px 8px 0 0 var(--text);margin-right:8px}
+.arch .card .times{position:absolute;top:10px;right:10px;font-size:12px;color:var(--faint)}
+.arch .trie{margin-top:18px;padding:11px 14px;background:var(--panel);border-radius:6px;color:var(--muted);font-size:13px}
+.arch .trie b{color:var(--text);font-weight:600}
+.arch figcaption{margin-top:12px;font-size:12.5px;color:var(--faint)}
+@media (max-width:640px){
+  .arch{padding:18px 16px 14px}
+  .arch{display:flex;flex-direction:column}
+  .arch .lane .rail{display:none}
+  .arch .lane.write{margin-bottom:2px}
+  .arch .lane.read{order:1;margin:0 0 14px}
+  .arch .flow{order:2}
+  .arch .trie{order:3}
+  .arch figcaption{order:4}
+  .arch .step.write > span:last-child::before{content:"Deploy: ";color:var(--text);font-weight:600}
+  .arch .step.read > span:last-child::before{content:"Retrieve: ";color:var(--text);font-weight:600}
+  .arch .flow{display:flex;flex-direction:column;gap:0}
+  .arch .tier{display:flex;flex-direction:column;gap:10px}
+  .arch .link{padding:8px 0}
+  .arch .link svg{transform:rotate(90deg)}
+}
+
+:root{--barh:0px}
+body{padding-top:var(--barh)}
+.music{position:fixed;top:0;left:0;right:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--rule);font-family:var(--sans);font-size:14px;color:var(--text)}
+.music[hidden]{display:none}
+.music-row{display:flex;align-items:center;gap:12px;height:48px;padding:0 48px}
+.m-btn{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:border-color .2s,transform .2s}
+.m-btn:hover{border-color:var(--text);transform:scale(1.06)}
+.m-btn svg{width:12px;height:12px}
+.m-btn .i-pause{display:none}
+.music.playing #m-play .i-play{display:none}
+.music.playing #m-play .i-pause{display:inline}
+.m-small{width:28px;height:28px;border-color:transparent}
+.m-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.m-title b{color:var(--text);font-weight:600}
+.m-close{flex:none;font:inherit;color:var(--faint);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.m-close:hover{color:var(--text)}
+.music:not(.open) .m-when-open{display:none}
+.music:not(.is-list) .m-list-only{display:none}
+.m-stage{display:none;padding:0 48px 14px}
+.music.open .m-stage{display:block}
+.m-stage iframe,#m-player{display:block;width:356px;max-width:100%;height:200px;border:0;border-radius:6px;background:var(--panel)}
+@media (max-width:900px){.music-row{padding:0 20px}.m-stage{padding:0 20px 12px}}
+@media (prefers-reduced-motion:reduce){.m-btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="music" id="music" data-yt-list="PLQ0i-WiuH5vQ" data-yt-video="" aria-label="Music player">
+  <div class="music-row">
+    <button type="button" class="m-btn" id="m-play" aria-label="Play music"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3 1.5v9l7.5-4.5z" fill="currentColor"/><g class="i-pause" fill="currentColor"><rect x="2.5" y="1.5" width="2.6" height="9" rx=".4"/><rect x="6.9" y="1.5" width="2.6" height="9" rx=".4"/></g></svg></button>
+    <button type="button" class="m-btn m-small m-list-only m-when-open" id="m-prev" aria-label="Previous song"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10 2v8L4.5 6z M2 2h1.6v8H2z" fill="currentColor"/></svg></button>
+    <button type="button" class="m-btn m-small m-list-only m-when-open" id="m-next" aria-label="Next song"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2v8l5.5-4z M8.4 2H10v8H8.4z" fill="currentColor"/></svg></button>
+    <span class="m-title" id="m-title" aria-live="polite">Play my playlist</span>
+    <button type="button" class="m-close m-when-open" id="m-close">Close</button>
+  </div>
+  <div class="m-stage"><div id="m-player"></div></div>
+</header>
+<div class="layout">
+
+<aside>
+  <h1 class="name">Luke Beard</h1>
+  <p class="title">Associate Software Engineer, ASRC Federal</p>
+  <div class="intro">
+    <p><br></p>
+  </div>
+  <nav>
+    <ul class="toc">
+      <li><a href="#about"><span>About</span></a></li>
+      <li><a href="#updates"><span>Updates</span></a></li>
+      <li><a href="#research"><span>Research</span></a></li>
+    </ul>
+  </nav>
+  <div class="side-foot">
+    <a href="https://www.linkedin.com/in/YOUR-HANDLE">LinkedIn</a>
+    <div class="modes" role="group" aria-label="Reading colors">
+      <button type="button" data-mode="dark" aria-pressed="true">Dark</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+      <button type="button" data-mode="custom" aria-pressed="false" aria-controls="mixer">Your colors</button>
+    </div>
+    <div class="mixer" id="mixer" hidden="">
+      <label>Text <input type="color" id="c-text" value="#f2f2f2"></label>
+      <label>Background <input type="color" id="c-bg" value="#000000"></label>
+      <div class="ratio" aria-live="polite"><span>Contrast <b id="ratio">0:1</b></span><span class="grade" id="grade"></span></div>
+      <div class="row"><button type="button" id="swap">Swap</button><button type="button" id="reset">Reset</button></div>
+    </div>
+  </div>
+</aside>
+
+<main>
+
+<section id="about" class="panel">
+  <div class="pair">
+  <div class="block" id="about-me">
+    <h2>About</h2>
+    <p>I like crypto, and I think blockchain technology is really cool. But I think crypto itself is mostly hype, and I don't think it will last, even though the idea of a decentralized currency is awesome. The world just isn't ready for it. There isn't enough adoption, memecoins and scams are everywhere, people already see crypto as mainly for illegal use and not trustworthy, and there's nowhere near as much regulation as there is for real currency.</p>
+    <p>Outside of work, I love playing guitar, mostly a 7-string in alternate tunings, and Escape from Tarkov.</p>
+  </div>
+  <div class="block" id="background">
+    <h2>Background</h2>
+    <dl class="bg">
+      <div><dt>Education</dt><dd>B.S. in Computer Science, Rowan University, December 2026</dd></div>
+      <div><dt>Built DarkChain with</dt><dd>Solidity, JavaScript (Node.js and Web3.js), the Ethereum Sepolia testnet, LaTeX</dd></div>
+      <div><dt>Also work in</dt><dd>Java, Python, C++, C, Go</dd></div>
+      <div><dt>Awards</dt><dd class="todo-award">List your awards here, one per line.</dd></div>
+    </dl>
+  </div>
+  </div>
+  <div class="block" id="work">
+    <h2>Work</h2>
+    <div class="entry">
+      <div class="when">Upcoming</div>
+      <div>
+        <h3>Associate Software Engineer</h3>
+        <p class="org">ASRC Federal</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">2025 to 2026</div>
+      <div>
+        <h3>Student Researcher</h3>
+        <p class="org">Advanced Cyber Systems and Usable Security (ACSUS) Lab, Rowan University, with Dr. Nikolay Ivanov</p>
+        <p>Designed, deployed, and measured DarkChain on the Ethereum Sepolia testnet. First author on two IEEE conference papers about it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="updates" class="panel">
+  <h2>Updates</h2>
+  <!-- UPDATES: newest first. To add one, copy a <li> block and change the date and text. -->
+  <ol class="updates">
+    <li><time datetime="2026-11">Nov 2026</time><p>“Indexed and Inevictable” is now on <a href="https://doi.org/10.1109/CNS69863.2026.11720897">IEEE Xplore</a>.</p></li>
+    <li><time datetime="2026-10">Oct 2026</time><p>Accepted an offer to join ASRC Federal as an Associate Software Engineer.</p></li>
+    <li><time datetime="2026-09">Sep 2026</time><p>Presented “Indexed and Inevictable” at IEEE CNS 2026 in Newark, Delaware.</p></li>
+    <li><time datetime="2026-08">Aug 2026</time><p>Presented “DarkChain” at IEEE PST 2026 in Ottawa, Ontario.</p></li>
+  </ol>
+</section>
+
+<section id="research" class="panel">
+  <div class="block" id="research-notes">
+    <h2>Research</h2>
+    <p class="lead">My undergraduate research was on how smart contracts could be used to irrevocably pollute the Ethereum blockchain with easily indexed, accessible, and immutable content. The result of this work was 2 first-author papers presented both internationally and domestically at IEEE conferences.&nbsp;</p><p class="lead">Even though I've worked on this topic for over a year, I always find myself saying what I did differently. Too many words, too little words, or realizing that I've been misrepresenting my work as not important enough. It's not groundbreaking, market-exploding, and trust-annihilating work, but it is timely and a real issue in my eyes.</p>
+    <p>The architecture I built was called DarkChain (like the dark web or, like a fellow conference attendee suggested, like a dark blockchain). It's a set of three Ethereum smart contracts that distribute the work and storage so there's no one pain point that can be attempt to be triaged. One contract stores file content in hexadecimal format with a few identifiers like the desired MIME type and the amount of parts that data was split into, one contract stores the general category or "tag" that those data contracts can make up, and another contract serves as the master catalog that holds the addresses of those tag contracts.&nbsp;</p>
+    <figure class="arch" aria-label="Diagram of DarkChain's three contract tiers and how they are deployed and read">
+      <div class="lane write"><span><b>Deployment</b> (one time, paid in gas by the deployer)</span><span class="rail" aria-hidden="true"></span></div>
+      <div class="flow">
+        <div class="tier t1">
+          <div class="step write"><span class="num">3</span><span>Register a tag that points to the manifest.</span></div>
+          <div class="card"><h4>Registry</h4><code>SearchContract</code><p>Maps a readable tag to a manifest address.</p></div>
+          <div class="step read"><span class="num">1</span><span>Look up the tag to get the manifest address.</span></div>
+        </div>
+        <div class="link l1" aria-hidden="true"><svg viewBox="0 0 30 14"><line x1="0" y1="7" x2="23" y2="7" stroke="currentColor" stroke-width="1.5"/><path d="M22 2 L30 7 L22 12 Z" fill="currentColor"/></svg></div>
+        <div class="tier t2">
+          <div class="step write"><span class="num">2</span><span>Create the manifest and link the storage contracts.</span></div>
+          <div class="card"><h4>Manifest</h4><code>TagContract</code><p>Lists the storage contracts that make up one file.</p></div>
+          <div class="step read"><span class="num">2</span><span>Read the list of storage addresses, in order.</span></div>
+        </div>
+        <div class="link l2" aria-hidden="true"><svg viewBox="0 0 30 14"><line x1="0" y1="7" x2="23" y2="7" stroke="currentColor" stroke-width="1.5"/><path d="M22 2 L30 7 L22 12 Z" fill="currentColor"/></svg></div>
+        <div class="tier t3">
+          <div class="step write"><span class="num">1</span><span>Create storage contracts and write the file in hex chunks.</span></div>
+          <div class="card stack"><span class="times">× n</span><h4>Storage</h4><code>DataContract</code><p>Holds the raw bytes, the MIME type, and its part number.</p></div>
+          <div class="step read"><span class="num">3</span><span>Read each chunk in order, convert the hex back to binary, and save the file using its MIME type.</span></div>
+        </div>
+      </div>
+      <div class="lane read"><span class="rail" aria-hidden="true"></span><span><b>Retrieval</b> (read-only calls, no wallet or gas required)</span></div>
+      <div class="trie"><b>All three contracts are stored in Ethereum's State Trie.</b> Every full node keeps a copy of the State Trie, and there were approximately 14,000 full nodes in early 2026. Deleting the registry entry does not delete the stored data.</div>
+    </figure>
+
+    <p>On the Sepolia testnet, the marginal cost of storing data was approximately $1.18 per kilobyte, paid once at deployment. Retrieving a single-chunk file took under one second and required no wallet or gas. A 1.177 MB file took approximately 15 seconds to reconstruct with a sequential retriever.</p>
+    <p>The PST paper describes the architecture. The CNS paper measures deployment cost and retrieval time, explains why EIP-170, EIP-3860, EIP-4444, and EIP-4844 do not prevent this kind of storage, and evaluates possible defenses.</p>
+    <p>I researched the problem, designed and implemented the contracts and retrieval scripts, tested them on the Sepolia testnet, and wrote both papers as first author.</p>
+  </div>
+  <div class="block" id="papers">
+    <h2>Papers</h2>
+
+    <div class="entry paper">
+      <div class="when">IEEE PST 2026<br>Ottawa, Ontario, Canada</div>
+      <div>
+        <h3>DarkChain: Weaponizing the Ethereum State Trie as a Censorship-Resistant Distribution Network for Illicit Content</h3>
+        <p class="cite">Luke Beard and Nikolay Ivanov. 23rd International Conference on Privacy, Security and Trust. Acceptance rate 23.3%. Forthcoming in IEEE Xplore.</p>
+        <p class="gist">Describes how DarkChain stores, indexes, and retrieves files in Ethereum contract state, and how regulators have previously responded to platforms that made illegal content easy to access.</p>
+        <details>
+          <summary>Abstract</summary>
+          <p>Public blockchain networks enable the immutable inclusion of arbitrary data in transactions that no single party can remove. Although prior research has documented the presence of illicit content on the Bitcoin blockchain, enforcement action against the network itself has not materialized. We argue that this inaction follows from the high technical barrier to content retrieval on Bitcoin. Ethereum’s smart contract architecture lowers that barrier decisively. In this paper we present DarkChain, a three-tier framework that exploits the Ethereum State Trie to host, index, and retrieve arbitrary binary content, including multi-part files reassembled via MIME-type metadata, on a permanent and searchable basis. A lightweight off-chain script enables any user to retrieve stored content in under one second with no wallet, no gas expenditure, and no blockchain expertise. We deploy and evaluate the framework on the Sepolia testnet, quantify the one-time marginal storage cost at approximately $1.18 USD per kilobyte, and show that no current or proposed Ethereum protocol upgrade addresses the attack surface. Drawing on regulatory precedents from Silk Road, The Pirate Bay, and Telegram, we argue that a sufficiently accessible deployment would cross the threshold that has historically triggered infrastructure-level enforcement, with potentially destabilizing consequences for the Ethereum network and its approximately 14,000 full-node operators.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="entry paper">
+      <div class="when">IEEE CNS 2026<br>Newark, Delaware, US</div>
+      <div>
+        <h3>Indexed and Inevictable: An Empirical Threat Analysis of Searchable On-Chain Content Hosting on Ethereum</h3>
+        <p class="cite">Luke Beard and Nikolay Ivanov. IEEE Conference on Communications and Network Security. Acceptance rate 27.3%. <a href="https://doi.org/10.1109/CNS69863.2026.11720897">doi:10.1109/CNS69863.2026.11720897</a></p>
+        <p class="gist">Measures deployment cost and retrieval time, explains why four Ethereum protocol changes do not prevent the attack, and evaluates possible defenses and the legal exposure of full-node operators.</p>
+        <details>
+          <summary>Abstract</summary>
+          <p>The permanence that gives public blockchains their value also makes them attractive hosts for material that should not exist anywhere permanently. Researchers have shown for nearly a decade that arbitrary data, including illegal content, can be embedded into Bitcoin transactions, yet no enforcement action has ever targeted the Bitcoin network as infrastructure. We argue that the deciding factor has been not presence but accessibility: extracting embedded content from Bitcoin requires uncommon expertise, and platforms have historically been targeted only once illegal material became easy to find and easy to retrieve. Ethereum’s smart contract layer removes that barrier in a way Bitcoin’s UTXO model never did. We present and empirically evaluate a three-tier on-chain framework (a registry, a manifest, and one or more storage contracts) that hosts arbitrary binary content of any MIME type inside Ethereum’s State Trie, where it persists under every current and proposed protocol upgrade. Any user, with no wallet, no gas, and no blockchain expertise, can resolve a human-readable tag and reconstruct a small file in well under one second; we measure a 1.177 MB file reconstructing end-to-end in roughly 15 seconds under a naive sequential retriever. We deploy and measure the framework on the Sepolia testnet, quantify the marginal cost of permanent storage at approximately $1.18 per kilobyte, and show why none of EIP-170, EIP-3860, EIP-4444, or EIP-4844 closes this surface. We then assess the candidate defenses and conclude that the resulting forced complicity of approximately 14,000 Ethereum full nodes is an unresolved security and legal exposure the protocol lacks the mechanisms to address.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var buttons=[].slice.call(document.querySelectorAll('.modes button'));
+  var mixer=document.getElementById('mixer');
+  var cText=document.getElementById('c-text'), cBg=document.getElementById('c-bg');
+  var ratioEl=document.getElementById('ratio'), gradeEl=document.getElementById('grade');
+  var DEFAULT={text:'#f2f2f2',bg:'#000000'};
+
+  function save(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  function load(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+
+  function lum(hex){
+    var c=[1,3,5].map(function(i){
+      var v=parseInt(hex.substr(i,2),16)/255;
+      return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);
+    });
+    return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];
+  }
+  function contrast(a,b){
+    var l1=lum(a),l2=lum(b);
+    return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
+  }
+  function showRatio(){
+    var r=contrast(cText.value,cBg.value);
+    ratioEl.textContent=(Math.round(r*10)/10)+':1';
+    var g=r>=7?'Excellent':r>=4.5?'Good':r>=3?'Large text only':'Too low';
+    gradeEl.textContent=g;
+    gradeEl.classList.toggle('fail',r<3);
+  }
+  function applyCustom(){
+    root.style.setProperty('--text',cText.value);
+    root.style.setProperty('--bg',cBg.value);
+    save('colors',JSON.stringify({text:cText.value,bg:cBg.value}));
+    showRatio();
+  }
+  function setMode(m){
+    root.style.removeProperty('--text');
+    root.style.removeProperty('--bg');
+    root.removeAttribute('data-theme');
+    if(m==='light') root.setAttribute('data-theme','light');
+    if(m==='custom') applyCustom();
+    mixer.hidden=m!=='custom';
+    buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m));});
+    save('mode',m);
+  }
+
+  try{
+    var saved=JSON.parse(load('colors')||'null');
+    if(saved&&saved.text&&saved.bg){cText.value=saved.text;cBg.value=saved.bg;}
+  }catch(e){}
+  setMode(load('mode')||'dark');
+
+  buttons.forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode);});});
+  cText.addEventListener('input',applyCustom);
+  cBg.addEventListener('input',applyCustom);
+  document.getElementById('swap').addEventListener('click',function(){
+    var t=cText.value;cText.value=cBg.value;cBg.value=t;applyCustom();
+  });
+  document.getElementById('reset').addEventListener('click',function(){
+    cText.value=DEFAULT.text;cBg.value=DEFAULT.bg;applyCustom();
+  });
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  var sections=[].slice.call(document.querySelectorAll('main > section'));
+  var ids=sections.map(function(x){return x.id;});
+  root.classList.add('tabs');
+  function show(id,focus){
+    var target=null;
+    if(ids.indexOf(id)<0){
+      var el=id?document.getElementById(id):null;
+      var panel=el&&el.closest?el.closest('main > section'):null;
+      if(panel&&panel!==el){target=el;id=panel.id;}else id=ids[0];
+    }
+    sections.forEach(function(x){x.classList.toggle('active',x.id===id);});
+    links.forEach(function(l){
+      var on=l.getAttribute('href')==='#'+id;
+      l.classList.toggle('on',on);
+      if(on){l.setAttribute('aria-current','page');}
+      else l.removeAttribute('aria-current');
+    });
+    if(target) setTimeout(function(){target.scrollIntoView({block:'start'});},0);
+    if(focus){var h=document.querySelector('#'+id+' h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}}
+  }
+  function fromHash(){var h=location.hash.replace('#','');return h==='edit'?'':h;}
+  links.forEach(function(l){
+    l.addEventListener('click',function(e){
+      e.preventDefault();
+      var id=l.getAttribute('href').slice(1);
+      show(id,true);
+      if(location.hash!=='#edit'){try{history.replaceState(null,'','#'+id);}catch(err){}}
+      if(window.innerWidth>900) window.scrollTo(0,0);
+      else{var nav=document.querySelector('aside nav'),mn=document.querySelector('main');var y=mn.getBoundingClientRect().top+window.scrollY-nav.offsetHeight;if(window.scrollY>y)window.scrollTo(0,y);}
+    });
+  });
+  window.addEventListener('hashchange',function(){var h=fromHash();if(h)show(h);});
+  show(fromHash()||ids[0]);
+  window.showTab=show;
+  var music=document.getElementById('music'), mTitle=document.getElementById('m-title');
+  var ytp=null;
+  function barH(){root.style.setProperty('--barh',(music.hidden?0:music.offsetHeight)+'px');}
+  if(window.ResizeObserver) new ResizeObserver(barH).observe(music);
+  function musicSrc(){return {list:music.getAttribute('data-yt-list')||'',video:music.getAttribute('data-yt-video')||''};}
+  function idleLabel(){var x=musicSrc();mTitle.textContent=x.list?'Play my playlist':'Play my song';music.classList.toggle('is-list',!!x.list);}
+  function setTitle(){
+    try{var d=ytp.getVideoData();if(d&&d.title){mTitle.innerHTML='';var b=document.createElement('b');b.textContent=d.title;mTitle.appendChild(document.createTextNode('Now playing: '));mTitle.appendChild(b);}}catch(e){}
+  }
+  function loadAPI(cb){
+    if(window.YT&&window.YT.Player)return cb();
+    var prev=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=function(){if(prev)try{prev();}catch(e){} cb();};
+    var t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';t.setAttribute('data-yt-api','');
+    t.onerror=function(){mTitle.textContent='The YouTube player could not load.';};
+    document.head.appendChild(t);
+  }
+  function build(){
+    var x=musicSrc(), vars={playsinline:1,rel:0,loop:1};
+    if(/^https?:$/.test(location.protocol)) vars.origin=location.origin;
+    var opts={host:'https://www.youtube-nocookie.com',width:356,height:200,playerVars:vars,events:{
+      onReady:function(e){try{e.target.setLoop(true);}catch(err){} e.target.playVideo();},
+      onStateChange:function(e){
+        music.classList.toggle('playing',e.data===1);
+        if(e.data===1||e.data===2||e.data===5) setTitle();
+        if(e.data===0){
+          var pl=null,i=0;try{pl=ytp.getPlaylist();i=ytp.getPlaylistIndex();}catch(err){}
+          if(pl&&pl.length){ if(i>=pl.length-1) ytp.playVideoAt(0); }
+          else{ytp.seekTo(0);ytp.playVideo();}
+        }
+      },
+      onError:function(e){
+        var c=e.data;
+        mTitle.textContent=(c===101||c===150)?'The owner of this video does not allow it to be embedded.':(c===100)?'This video or playlist was not found. Check the link.':(c===153)?'YouTube needs the page to be served from a website. It will work on GitHub Pages.':'The player could not play this item (error '+c+').';
+      }
+    }};
+    if(x.list){vars.listType='playlist';vars.list=x.list;}
+    else if(x.video){opts.videoId=x.video;vars.playlist=x.video;}
+    ytp=new YT.Player('m-player',opts);
+  }
+  document.getElementById('m-play').addEventListener('click',function(){
+    if(!music.classList.contains('open')){
+      music.classList.add('open');barH();
+      if(!ytp){mTitle.textContent='Loading...';loadAPI(build);}else{try{ytp.playVideo();}catch(e){}}
+      return;
+    }
+    if(!ytp)return;
+    try{ if(ytp.getPlayerState()===1) ytp.pauseVideo(); else ytp.playVideo(); }catch(e){}
+  });
+  document.getElementById('m-prev').addEventListener('click',function(){try{ytp.previousVideo();}catch(e){}});
+  document.getElementById('m-next').addEventListener('click',function(){try{ytp.nextVideo();}catch(e){}});
+  document.getElementById('m-close').addEventListener('click',function(){
+    try{if(ytp)ytp.pauseVideo();}catch(e){}
+    music.classList.remove('open','playing');barH();
+  });
+  function parseYouTube(link){
+    link=String(link).trim(); if(!/youtu\.?be/i.test(link)) return null;
+    var l=link.match(/[?&]list=([A-Za-z0-9_-]{10,})/), v=link.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);
+    if(!l&&!v) return null;
+    return {list:l?l[1]:'',video:v?v[1]:''};
+  }
+  window.setMusic=function(link){
+    if(!link){music.hidden=true;try{if(ytp)ytp.destroy();}catch(e){} ytp=null;music.classList.remove('open','playing');barH();return true;}
+    var x=parseYouTube(link); if(!x) return false;
+    music.setAttribute('data-yt-list',x.list);music.setAttribute('data-yt-video',x.video);
+    try{if(ytp)ytp.destroy();}catch(e){} ytp=null;
+    var stage=music.querySelector('.m-stage');stage.innerHTML='<div id="m-player"></div>';
+    music.hidden=false;music.classList.remove('open','playing');idleLabel();barH();return true;
+  };
+  window.musicLink=function(){var x=musicSrc();return x.list?'https://www.youtube.com/playlist?list='+x.list:x.video?'https://www.youtube.com/watch?v='+x.video:'';};
+  idleLabel();barH();
+  /* Edit mode: on when opened as a local file, or with #edit in the address. Never saved into the page. */
+  var params=location.hash==='#edit';
+  if(location.protocol==='file:'||params) startEditing();
+
+  function startEditing(){
+    root.classList.add('editing');
+    var targets=[].slice.call(document.querySelectorAll('.name,.title,.intro,main section'));
+    targets.forEach(function(el){el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','true');});
+    [].slice.call(document.querySelectorAll('main details summary, main .arch')).forEach(function(sm){sm.setAttribute('contenteditable','false');});
+
+    var bar=document.createElement('div');
+    bar.className='editbar';bar.setAttribute('data-edit-ui','');
+    bar.innerHTML='<span><b>Editing.</b> Click any text to change it.</span><span class="status" aria-live="polite"></span><button type="button" id="ed-add">Add update</button><button type="button" id="ed-spot">Music</button><button type="button" class="primary" id="ed-save">Save file</button><form class="spot" id="ed-spot-form" hidden><input type="text" id="ed-spot-url" placeholder="Paste a YouTube playlist or video link" aria-label="YouTube link"><button type="submit">Set</button><button type="button" id="ed-spot-clear">Remove</button><span class="spot-err" id="ed-spot-err"></span></form>';
+    document.body.appendChild(bar);
+    var status=bar.querySelector('.status'), dirty=false;
+    function markDirty(){dirty=true;status.textContent='Unsaved changes';status.className='status dirty';}
+    document.addEventListener('input',function(){var a=document.querySelector('.todo-award');if(a&&a.textContent.trim()!=='List your awards here, one per line.')a.classList.remove('todo-award');});
+    document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('[contenteditable="true"]'))markDirty();});
+
+    document.addEventListener('paste',function(e){
+      if(!(e.target.closest&&e.target.closest('[contenteditable="true"]')))return;
+      e.preventDefault();
+      var t=(e.clipboardData||window.clipboardData).getData('text/plain');
+      document.execCommand('insertText',false,t);
+    });
+
+    var spotForm=document.getElementById('ed-spot-form'), spotUrl=document.getElementById('ed-spot-url'), spotErr=document.getElementById('ed-spot-err');
+    document.getElementById('ed-spot').addEventListener('click',function(){
+      spotForm.hidden=!spotForm.hidden; spotErr.textContent='';
+      if(!spotForm.hidden){spotUrl.value=window.musicLink();spotUrl.focus();}
+    });
+    spotForm.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(window.setMusic(spotUrl.value)){spotErr.textContent='';spotForm.hidden=true;markDirty();}
+      else spotErr.textContent='That is not a YouTube playlist or video link.';
+    });
+    document.getElementById('ed-spot-clear').addEventListener('click',function(){window.setMusic('');spotUrl.value='';spotForm.hidden=true;markDirty();});
+    document.getElementById('ed-add').addEventListener('click',function(){
+      var list=document.querySelector('.updates');
+      var d=new Date(), m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];
+      var li=document.createElement('li');
+      var iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+      li.innerHTML='<time datetime="'+iso+'">'+m+' '+d.getFullYear()+'</time><p>New update</p>';
+      list.insertBefore(li,list.firstChild);
+      show('updates');
+      var p=li.querySelector('p');p.focus();
+      var r=document.createRange();r.selectNodeContents(p);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);
+      markDirty();
+    });
+
+    document.getElementById('ed-save').addEventListener('click',function(){
+      var copy=document.documentElement.cloneNode(true);
+      [].slice.call(copy.querySelectorAll('[data-edit-ui]')).forEach(function(n){n.remove();});
+      [].slice.call(copy.querySelectorAll('[contenteditable]')).forEach(function(n){n.removeAttribute('contenteditable');n.removeAttribute('spellcheck');});
+      [].slice.call(copy.querySelectorAll('.updates time')).forEach(function(t){
+        var m=t.textContent.trim().match(/^([A-Za-z]{3})[a-z]*\.? (\d{4})$/);
+        var idx=m?['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(m[1].toLowerCase()):-1;
+        if(idx>-1)t.setAttribute('datetime',m[2]+'-'+String(idx+1).padStart(2,'0'));
+      });
+      copy.classList.remove('editing');copy.classList.remove('tabs');
+      [].slice.call(copy.querySelectorAll('main > section')).forEach(function(x){x.classList.remove('active');if(!x.getAttribute('class'))x.removeAttribute('class');});
+      [].slice.call(copy.querySelectorAll('main h2[tabindex]')).forEach(function(h){h.removeAttribute('tabindex');});
+      if(!copy.getAttribute('class'))copy.removeAttribute('class');
+      copy.removeAttribute('data-theme');copy.removeAttribute('style');
+      [].slice.call(copy.querySelectorAll('.toc a')).forEach(function(a){a.classList.remove('on');a.removeAttribute('aria-current');if(!a.getAttribute('class'))a.removeAttribute('class');});
+      [].slice.call(copy.querySelectorAll('.modes button')).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode==='dark'));});
+      var mx=copy.querySelector('#mixer');if(mx)mx.setAttribute('hidden','');
+      var mu=copy.querySelector('#music');if(mu){mu.classList.remove('open','playing');var stg=mu.querySelector('.m-stage');if(stg)stg.innerHTML='<div id="m-player"></div>';var tt=mu.querySelector('#m-title');if(tt)tt.textContent=mu.getAttribute('data-yt-list')?'Play my playlist':'Play my song';}
+      [].slice.call(copy.querySelectorAll('script[src]')).forEach(function(n){n.remove();});
+      [].slice.call(copy.querySelectorAll('details[open]')).forEach(function(d){d.removeAttribute('open');});
+      var html='<!doctype html>\n'+copy.outerHTML+'\n';
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+      a.download='index.html';document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);
+      dirty=false;status.textContent='Saved index.html';status.className='status';
+    });
+
+    window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue='';}});
+  }
+})();
+</script>
+
+
+</body></html>
