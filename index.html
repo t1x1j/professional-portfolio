@@ -58,13 +58,11 @@ aside{position:sticky;top:0;align-self:start;height:calc(100vh - var(--barh));ov
 .toc a.on::before{width:48px;height:2px;background:var(--accent)}
 .toc a.on:hover::before{width:60px}
 @media (prefers-reduced-motion:reduce){.toc a,.toc a::before,.toc a span{transition:none}}
-.toc kbd{--cap:color-mix(in srgb,var(--text) 14%,var(--bg));--side:color-mix(in srgb,var(--text) 6%,#000 30%);margin-left:auto;flex:none;position:relative;display:block;width:30px;height:30px;box-sizing:border-box;border-radius:7px;background:linear-gradient(180deg,color-mix(in srgb,var(--cap) 80%,#000),var(--side));box-shadow:0 1px 0 color-mix(in srgb,#000 40%,transparent),0 4px 8px -2px color-mix(in srgb,#000 50%,transparent),inset 0 0 0 1px color-mix(in srgb,#000 25%,transparent);font-family:var(--sans);font-size:12px;font-weight:600;line-height:1;color:color-mix(in srgb,var(--text) 80%,var(--bg));transition:color .2s}
-.toc kbd::before{content:"";position:absolute;left:4px;right:4px;top:2px;bottom:6px;border-radius:5px;background:radial-gradient(120% 90% at 50% 35%,color-mix(in srgb,var(--cap) 70%,#fff 12%),var(--cap) 70%);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 22%,transparent),inset 0 -1px 1px color-mix(in srgb,#000 20%,transparent);transition:top .1s,bottom .1s}
-.toc kbd > span{position:absolute;left:0;right:0;top:2px;bottom:6px;display:grid;place-items:center;transition:top .1s,bottom .1s}
-.toc a:hover kbd,.toc a.on kbd{color:var(--text)}
-.toc a.on kbd{--cap:color-mix(in srgb,var(--accent) 30%,var(--bg))}
-.toc kbd.pressed::before,.toc a:active kbd::before,.toc kbd.pressed > span,.toc a:active kbd > span{top:4px;bottom:4px}
-.toc kbd.pressed,.toc a:active kbd{color:var(--accent)}
+.toc kbd{margin-left:auto;flex:none;display:grid;place-items:center;width:26px;height:26px;box-sizing:border-box;border:1px solid var(--rule);border-bottom-width:3px;border-radius:6px;background:transparent;font-family:var(--sans);font-size:13px;font-weight:500;line-height:1;color:var(--muted);transform:translateY(-1px);transition:color .2s,border-color .2s,transform .1s,border-bottom-width .1s}
+.toc kbd > span{display:block}
+.toc a:hover kbd{color:var(--text);border-color:var(--muted)}
+.toc a.on kbd{color:var(--text);border-color:var(--accent)}
+.toc kbd.pressed,.toc a:active kbd{transform:translateY(1px);border-bottom-width:1px;color:var(--accent);border-color:var(--accent)}
 @media (hover:none),(max-width:900px){.toc kbd{display:none}}
 html.tabs main section.active > *{animation:panel-in .5s cubic-bezier(.2,.8,.2,1) both}
 html.tabs main section.active > *:nth-child(2){animation-delay:.05s}
