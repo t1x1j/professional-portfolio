@@ -309,7 +309,7 @@ body{padding-bottom:var(--barh)}
     <div class="a-foot"><button type="button" class="a-link" id="a-reset-all">Reset all settings</button></div>
   </div>
 </div>
-<header class="music is-list" id="music" data-yt-list="PLQ0i-WiuH5vQ" data-yt-video="" aria-label="Music player">
+<header class="music is-list" id="music" data-yt-list="" data-yt-video="2bFCNJx-BpM,_EzVKSH7kEE,m3tATSI70eo,-67u29OYKZs,jEWMrarF9Tk,ykE8NNuI13Y" aria-label="Music player">
   <div class="music-row">
     <button type="button" class="m-btn" id="m-play" aria-label="Play music"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3 1.5v9l7.5-4.5z" fill="currentColor"></path><g class="i-pause" fill="currentColor"><rect x="2.5" y="1.5" width="2.6" height="9" rx=".4"></rect><rect x="6.9" y="1.5" width="2.6" height="9" rx=".4"></rect></g></svg></button>
     <button type="button" class="m-btn m-small m-list-only m-when-open" id="m-prev" aria-label="Previous song"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10 2v8L4.5 6z M2 2h1.6v8H2z" fill="currentColor"></path></svg></button>
@@ -610,7 +610,8 @@ body{padding-bottom:var(--barh)}
   function barH(){root.style.setProperty('--barh',(music.hidden?0:music.offsetHeight)+'px');}
   if(window.ResizeObserver) new ResizeObserver(barH).observe(music);
   function musicSrc(){return {list:music.getAttribute('data-yt-list')||'',video:music.getAttribute('data-yt-video')||''};}
-  function idleLabel(){var x=musicSrc();mTitle.textContent=x.list?'Play my playlist':'Play my song';music.classList.toggle('is-list',!!x.list);}
+  function vids(){return musicSrc().video.split(',').filter(Boolean);}
+  function idleLabel(){var x=musicSrc(),n=vids().length;mTitle.textContent=(x.list||n>1)?'Play my playlist':'Play my song';music.classList.toggle('is-list',!!x.list||n>1);}
   function setTitle(){
     try{var d=ytp.getVideoData();if(d&&d.title){mTitle.innerHTML='';var b=document.createElement('b');b.textContent=d.title;mTitle.appendChild(document.createTextNode('Now playing: '));mTitle.appendChild(b);}}catch(e){}
   }
@@ -642,7 +643,7 @@ body{padding-bottom:var(--barh)}
       }
     }};
     if(x.list){vars.listType='playlist';vars.list=x.list;}
-    else if(x.video){opts.videoId=x.video;vars.playlist=x.video;}
+    else if(x.video){var v=vids();opts.videoId=v[0];vars.playlist=v.join(',');}
     ytp=new YT.Player('m-player',opts);
   }
   document.getElementById('m-play').addEventListener('click',function(){
@@ -667,6 +668,9 @@ body{padding-bottom:var(--barh)}
     return {list:l?l[1]:'',video:v?v[1]:''};
   }
   window.setMusic=function(link){
+    var many=String(link||'').split(/[\s,]+/).filter(Boolean);
+    if(many.length>1){var got=many.map(parseYouTube);if(got.some(function(g){return !g||!g.video;}))return false;link=null;var joined=got.map(function(g){return g.video;}).join(',');
+      music.setAttribute('data-yt-list','');music.setAttribute('data-yt-video',joined);try{if(ytp)ytp.destroy();}catch(e){} ytp=null;var p0=music.querySelector('#m-player');if(p0)p0.outerHTML='<div id="m-player"></div>';music.hidden=false;music.classList.remove('open','playing');idleLabel();barH();return true;}
     if(!link){music.hidden=true;try{if(ytp)ytp.destroy();}catch(e){} ytp=null;music.classList.remove('open','playing');barH();return true;}
     var x=parseYouTube(link); if(!x) return false;
     music.setAttribute('data-yt-list',x.list);music.setAttribute('data-yt-video',x.video);
@@ -674,7 +678,7 @@ body{padding-bottom:var(--barh)}
     var pl=music.querySelector('#m-player');if(pl)pl.outerHTML='<div id="m-player"></div>';
     music.hidden=false;music.classList.remove('open','playing');idleLabel();barH();return true;
   };
-  window.musicLink=function(){var x=musicSrc();return x.list?'https://www.youtube.com/playlist?list='+x.list:x.video?'https://www.youtube.com/watch?v='+x.video:'';};
+  window.musicLink=function(){var x=musicSrc();return x.list?'https://www.youtube.com/playlist?list='+x.list:vids().map(function(v){return 'https://youtu.be/'+v;}).join(' ');};
   idleLabel();barH();
   (function(){
     var stage=music.querySelector('.m-stage'), grip=stage.querySelector('.m-grip');
@@ -716,7 +720,7 @@ body{padding-bottom:var(--barh)}
 
     var bar=document.createElement('div');
     bar.className='editbar';bar.setAttribute('data-edit-ui','');
-    bar.innerHTML='<span><b>Editing.</b> Click any text to change it.</span><span class="status" aria-live="polite"></span><button type="button" id="ed-add">Add update</button><button type="button" id="ed-spot">Music</button><button type="button" class="primary" id="ed-save">Save file</button><form class="spot" id="ed-spot-form" hidden><input type="text" id="ed-spot-url" placeholder="Paste a YouTube playlist or video link" aria-label="YouTube link"><button type="submit">Set</button><button type="button" id="ed-spot-clear">Remove</button><span class="spot-err" id="ed-spot-err"></span></form>';
+    bar.innerHTML='<span><b>Editing.</b> Click any text to change it.</span><span class="status" aria-live="polite"></span><button type="button" id="ed-add">Add update</button><button type="button" id="ed-spot">Music</button><button type="button" class="primary" id="ed-save">Save file</button><form class="spot" id="ed-spot-form" hidden><input type="text" id="ed-spot-url" placeholder="Paste YouTube video links (separate with spaces) or a playlist link" aria-label="YouTube link"><button type="submit">Set</button><button type="button" id="ed-spot-clear">Remove</button><span class="spot-err" id="ed-spot-err"></span></form>';
     document.body.appendChild(bar);
     var status=bar.querySelector('.status'), dirty=false;
     function markDirty(){dirty=true;status.textContent='Unsaved changes';status.className='status dirty';}
@@ -771,7 +775,7 @@ body{padding-bottom:var(--barh)}
       [].slice.call(copy.querySelectorAll('.toc a')).forEach(function(a){a.classList.remove('on');a.removeAttribute('aria-current');if(!a.getAttribute('class'))a.removeAttribute('class');});
       [].slice.call(copy.querySelectorAll('.modes button')).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode==='dark'));});
       var mx=copy.querySelector('#mixer');if(mx)mx.setAttribute('hidden','');var ap=copy.querySelector('#a11y-panel');if(ap)ap.setAttribute('hidden','');var ab=copy.querySelector('#a11y-btn');if(ab)ab.setAttribute('aria-expanded','false');var zv2=copy.querySelector('#z-val');if(zv2)zv2.textContent='100%';[].slice.call(copy.querySelectorAll('#a11y button:disabled')).forEach(function(b){if(b.id!=='s-pause'&&b.id!=='s-stop')b.removeAttribute('disabled');});var spn=copy.querySelector('#a-speech');if(spn)spn.removeAttribute('hidden');
-      var mu=copy.querySelector('#music');if(mu){mu.classList.remove('open','playing');var stg=mu.querySelector('.m-stage');if(stg){stg.removeAttribute('style');stg.classList.remove('dragging');var pl=stg.querySelector('#m-player');if(pl)pl.outerHTML='<div id="m-player"></div>';}var tt=mu.querySelector('#m-title');if(tt)tt.textContent=mu.getAttribute('data-yt-list')?'Play my playlist':'Play my song';}
+      var mu=copy.querySelector('#music');if(mu){mu.classList.remove('open','playing');var stg=mu.querySelector('.m-stage');if(stg){stg.removeAttribute('style');stg.classList.remove('dragging');var pl=stg.querySelector('#m-player');if(pl)pl.outerHTML='<div id="m-player"></div>';}var tt=mu.querySelector('#m-title');if(tt)tt.textContent=(mu.getAttribute('data-yt-list')||(mu.getAttribute('data-yt-video')||'').indexOf(',')>-1)?'Play my playlist':'Play my song';}
       [].slice.call(copy.querySelectorAll('script[src]')).forEach(function(n){n.remove();});
       [].slice.call(copy.querySelectorAll('details[open]')).forEach(function(d){d.removeAttribute('open');});
       var html='<!doctype html>\n'+copy.outerHTML+'\n';
