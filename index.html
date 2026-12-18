@@ -58,6 +58,9 @@ aside{position:sticky;top:0;align-self:start;height:calc(100vh - var(--barh));ov
 .toc a.on::before{width:48px;height:2px;background:var(--accent)}
 .toc a.on:hover::before{width:60px}
 @media (prefers-reduced-motion:reduce){.toc a,.toc a::before,.toc a span{transition:none}}
+.toc kbd{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;font-weight:500;line-height:1;min-width:18px;padding:3px 5px;text-align:center;border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;color:var(--muted);opacity:.7;transition:opacity .2s,color .2s,border-color .2s}
+.toc a:hover kbd,.toc a.on kbd{opacity:1;color:var(--text);border-color:var(--muted)}
+@media (hover:none),(max-width:900px){.toc kbd{display:none}}
 .contact{margin:22px 0 0}
 @media (max-width:900px){.toc{font-size:17px}}
 .contact-h{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;border:0;padding:0}
@@ -372,9 +375,9 @@ body{padding-bottom:var(--barh)}
   <div class="contact"><h2 class="contact-h">Contact</h2><p class="side-link"><a href="https://www.linkedin.com/in/rdqd5hcyxili/">LinkedIn</a></p></div>
   <nav>
     <ul class="toc">
-      <li><a href="#about"><span>About</span></a></li>
-      <li><a href="#updates"><span>Updates</span></a></li>
-      <li><a href="#research"><span>Research</span></a></li>
+      <li><a href="#about"><span>About</span><kbd aria-hidden="true">1</kbd></a></li>
+      <li><a href="#updates"><span>Updates</span><kbd aria-hidden="true">2</kbd></a></li>
+      <li><a href="#research"><span>Research</span><kbd aria-hidden="true">3</kbd></a></li>
     </ul>
   </nav>
 </aside>
