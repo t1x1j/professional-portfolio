@@ -52,7 +52,7 @@ aside{position:sticky;top:0;align-self:start;height:calc(100vh - var(--barh));ov
 .toc a.on::before{width:48px;height:2px;background:var(--accent)}
 .toc a.on:hover::before{width:60px}
 @media (prefers-reduced-motion:reduce){.toc a,.toc a::before,.toc a span{transition:none}}
-.side-foot{margin-top:auto;font-family:var(--sans);font-size:15px}
+.side-link{font-family:var(--sans);font-size:15px;margin:0 0 4px}
 .modes{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:14px}
 .modes span{color:var(--faint)}
 .modes button{font:inherit;color:var(--faint);background:none;border:0;padding:0;cursor:pointer;text-decoration:none;text-underline-offset:4px}
@@ -131,7 +131,7 @@ dl.bg dd.todo-award{color:var(--faint);font-style:italic}
   html.tabs main{min-height:0}
   aside{display:contents}
   aside > *{min-width:0;max-width:100%}
-  .name{margin-top:48px}
+  .name{margin-top:64px}
   .intro:empty,.intro:has(> p:only-child > br:only-child){display:none}
   .side-foot{order:1}
   aside nav{order:2;position:sticky;top:0;z-index:5;background:var(--bg);padding-top:6px}
@@ -239,9 +239,9 @@ body{padding-bottom:var(--barh)}
 @media (prefers-reduced-motion:reduce){.m-btn{transition:none}}
 
 .a11y{position:fixed;top:16px;right:16px;z-index:60;font-family:var(--sans);font-size:14px;line-height:1.4}
-.a11y-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s,border-color .2s}
+.a11y-btn{height:42px;padding:0 16px 0 10px;gap:8px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s,border-color .2s}
 .a11y-btn:hover,.a11y-btn[aria-expanded="true"]{border-color:var(--text);transform:scale(1.05)}
-.a11y-btn svg{width:24px;height:24px}
+.a11y-btn svg{width:22px;height:22px;flex:none}
 .a11y-panel{position:absolute;top:54px;right:0;width:330px;max-width:calc(100vw - 32px);max-height:calc(100vh - 86px - var(--barh));overflow-y:auto;background:#f4f4f4;color:#111;border:1px solid #cfcfcf;border-radius:10px;box-shadow:0 12px 36px rgba(0,0,0,.35);padding:6px 16px 14px}
 .a11y-panel[hidden]{display:none}
 .a-sec{padding:12px 0;border-bottom:1px solid #dcdcdc}
@@ -263,14 +263,14 @@ body{padding-bottom:var(--barh)}
 .sw[style*="--c:none"]::after{display:none}
 .a11y .mixer{margin-top:10px;background:#fff}
 .a-foot{display:flex;justify-content:flex-end;padding-top:10px}
-@media (max-width:900px){.a11y{top:10px;right:10px}.a11y-btn{width:40px;height:40px}}
+@media (max-width:900px){.a11y{top:10px;right:10px}.a11y-btn{height:38px}}
 @media (prefers-reduced-motion:reduce){.a11y-btn{transition:none}}
 .speaking-hl{background:color-mix(in srgb,var(--accent) 25%,transparent)}
 </style>
 </head>
 <body>
 <div class="a11y" id="a11y">
-  <button type="button" class="a11y-btn" id="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility options"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10.25"/><circle cx="12" cy="6.9" r="1.35" fill="currentColor" stroke="none"/><path d="M6.6 9.6c1.8.55 3.6.8 5.4.8s3.6-.25 5.4-.8"/><path d="M12 10.4v3.6"/><path d="M9.2 18.4 12 14l2.8 4.4"/></svg></button>
+  <button type="button" class="a11y-btn" id="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" ><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10.25"/><circle cx="12" cy="6.9" r="1.35" fill="currentColor" stroke="none"/><path d="M6.6 9.6c1.8.55 3.6.8 5.4.8s3.6-.25 5.4-.8"/><path d="M12 10.4v3.6"/><path d="M9.2 18.4 12 14l2.8 4.4"/></svg><span>Accessibility</span></button>
   <div class="a11y-panel" id="a11y-panel" role="dialog" aria-label="Accessibility options" hidden>
     <div class="a-sec">
       <h3>Magnify</h3>
@@ -327,6 +327,7 @@ body{padding-bottom:var(--barh)}
   <div class="intro">
     <p><br></p>
   </div>
+  <p class="side-link"><a href="https://www.linkedin.com/in/YOUR-HANDLE">LinkedIn</a></p>
   <nav>
     <ul class="toc">
       <li><a href="#about"><span>About</span></a></li>
@@ -334,9 +335,6 @@ body{padding-bottom:var(--barh)}
       <li><a href="#research"><span>Research</span></a></li>
     </ul>
   </nav>
-  <div class="side-foot">
-    <a href="https://www.linkedin.com/in/YOUR-HANDLE">LinkedIn</a>
-  </div>
 </aside>
 
 <main>
