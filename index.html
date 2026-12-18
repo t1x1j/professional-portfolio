@@ -267,12 +267,11 @@ body{padding-bottom:var(--barh)}
 @media (prefers-reduced-motion:reduce){.a11y-btn{transition:none}}
 .speaking-hl{background:color-mix(in srgb,var(--accent) 25%,transparent)}
 
-@property --hue{syntax:"<number>";inherits:false;initial-value:0}
-.name{--name-l:72%;color:hsl(var(--hue) 85% var(--name-l));animation:name-hue 12s linear infinite}
-:root[data-theme="light"] .name{--name-l:38%}
+.name{animation:name-hue 12s linear infinite}
+:root[data-theme="light"] .name{animation-name:name-hue-light}
 :root[data-theme="mono"] .name,:root[data-theme="contrast"] .name{animation:none;color:var(--text)}
-@keyframes name-hue{to{--hue:360}}
-@media (prefers-reduced-motion:reduce){.name{animation:none;color:var(--text)}}
+@keyframes name-hue{0%{color:hsl(0 85% 72%)}17%{color:hsl(30 85% 72%)}33%{color:hsl(60 85% 72%)}50%{color:hsl(130 85% 72%)}67%{color:hsl(200 85% 72%)}83%{color:hsl(280 85% 72%)}100%{color:hsl(0 85% 72%)}}
+@keyframes name-hue-light{0%{color:hsl(0 85% 38%)}17%{color:hsl(30 85% 38%)}33%{color:hsl(60 85% 38%)}50%{color:hsl(130 85% 38%)}67%{color:hsl(200 85% 38%)}83%{color:hsl(280 85% 38%)}100%{color:hsl(0 85% 38%)}}
 </style>
 </head>
 <body>
