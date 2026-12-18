@@ -50,15 +50,15 @@ aside{position:sticky;top:0;align-self:start;height:calc(100vh - var(--barh));ov
 .toc li{margin:0}
 .toc a{display:flex;align-items:center;gap:12px;padding:10px 0;color:var(--muted);text-decoration:none;transition:color .25s,opacity .25s}
 .toc a::before{content:"";display:block;flex:none;width:16px;height:1px;background:currentColor;transition:width .35s cubic-bezier(.2,.8,.2,1),height .2s}
-.toc a span{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1),letter-spacing .35s cubic-bezier(.2,.8,.2,1)}
+.toc a > span{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1),letter-spacing .35s cubic-bezier(.2,.8,.2,1)}
 .toc:hover a:not(:hover):not(.on){opacity:.45}
 .toc a:hover,.toc a:focus-visible{color:var(--text)}
 .toc a:hover::before,.toc a:focus-visible::before{width:36px}
-.toc a:hover span,.toc a:focus-visible span{transform:translateX(6px);letter-spacing:.02em}
+.toc a:hover > span,.toc a:focus-visible > span{transform:translateX(6px);letter-spacing:.02em}
 .toc a.on{color:var(--text);font-weight:600}
 .toc a.on::before{width:48px;height:2px;background:var(--accent)}
 .toc a.on:hover::before{width:60px}
-@media (prefers-reduced-motion:reduce){.toc a,.toc a::before,.toc a span{transition:none}}
+@media (prefers-reduced-motion:reduce){.toc a,.toc a::before,.toc a > span{transition:none}}
 .toc kbd{margin-left:auto;flex:none;display:grid;place-items:center;width:26px;height:26px;box-sizing:border-box;border:1px solid var(--rule);border-bottom-width:3px;border-radius:6px;background:transparent;font-family:var(--sans);font-size:13px;font-weight:500;line-height:1;color:var(--muted);transform:translateY(-1px);transition:color .2s,border-color .2s,transform .1s,border-bottom-width .1s}
 .toc kbd > span{display:block}
 .toc a:hover kbd{color:var(--text);border-color:var(--muted)}
