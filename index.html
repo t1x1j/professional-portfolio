@@ -19,6 +19,11 @@
 }
 :root{--accent:var(--text);--zoom:1}
 :root[data-theme="light"]{--bg:#ffffff;--text:#111111}
+:root[data-theme="cream"]{--bg:#f5efe0;--text:#2b2418;--accent:#8a4b12}
+:root[data-theme="sepia"]{--bg:#e9dcc3;--text:#3b2f22;--accent:#7a3e1d}
+:root[data-theme="slate"]{--bg:#1c2330;--text:#dfe5ee;--accent:#8fb8ff}
+:root[data-theme="forest"]{--bg:#14201a;--text:#e2ecdf;--accent:#9fd49a}
+:root[data-theme="dusk"]{--bg:#1d1828;--text:#e9e2f5;--accent:#c9a6ff}
 :root[data-theme="contrast"]{--bg:#000000;--text:#ffffff;--accent:#ffe14d;--rule:color-mix(in srgb,#ffffff 55%,#000000);--muted:#ffffff;--faint:color-mix(in srgb,#ffffff 85%,#000000)}
 :root[data-theme="protan"]{--bg:#0d1117;--text:#f0f2f5;--accent:#56b4e9}
 :root[data-theme="deutan"]{--bg:#111111;--text:#f2f2f2;--accent:#e69f00}
@@ -268,7 +273,7 @@ body{padding-bottom:var(--barh)}
 .speaking-hl{background:color-mix(in srgb,var(--accent) 25%,transparent)}
 
 .name{display:inline-block;background-image:linear-gradient(90deg,hsl(0 85% 72%),hsl(30 85% 72%),hsl(60 85% 72%),hsl(130 85% 72%),hsl(200 85% 72%),hsl(280 85% 72%),hsl(0 85% 72%));background-size:200% 100%;background-repeat:repeat-x;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:name-ripple 12s linear infinite}
-:root[data-theme="light"] .name{background-image:linear-gradient(90deg,hsl(0 85% 38%),hsl(30 85% 38%),hsl(60 85% 38%),hsl(130 85% 38%),hsl(200 85% 38%),hsl(280 85% 38%),hsl(0 85% 38%))}
+:root[data-theme="light"] .name,:root[data-theme="cream"] .name,:root[data-theme="sepia"] .name{background-image:linear-gradient(90deg,hsl(0 85% 38%),hsl(30 85% 38%),hsl(60 85% 38%),hsl(130 85% 38%),hsl(200 85% 38%),hsl(280 85% 38%),hsl(0 85% 38%))}
 :root[data-theme="mono"] .name,:root[data-theme="contrast"] .name{animation:none;background:none;color:var(--text);-webkit-text-fill-color:currentColor}
 @keyframes name-ripple{from{background-position:0 0}to{background-position:-200% 0}}
 </style>
@@ -291,6 +296,11 @@ body{padding-bottom:var(--barh)}
       <div class="modes" role="group" aria-label="Color mode">
         <button type="button" data-mode="dark" aria-pressed="true"><span class="sw" style="--a:#000;--b:#f2f2f2;--c:none"></span>Dark</button>
         <button type="button" data-mode="light" aria-pressed="false"><span class="sw" style="--a:#fff;--b:#111;--c:none"></span>Light</button>
+        <button type="button" data-mode="cream" aria-pressed="false"><span class="sw" style="--a:#f5efe0;--b:#2b2418;--c:#8a4b12"></span>Cream</button>
+        <button type="button" data-mode="sepia" aria-pressed="false"><span class="sw" style="--a:#e9dcc3;--b:#3b2f22;--c:#7a3e1d"></span>Sepia</button>
+        <button type="button" data-mode="slate" aria-pressed="false"><span class="sw" style="--a:#1c2330;--b:#dfe5ee;--c:#8fb8ff"></span>Slate</button>
+        <button type="button" data-mode="forest" aria-pressed="false"><span class="sw" style="--a:#14201a;--b:#e2ecdf;--c:#9fd49a"></span>Forest</button>
+        <button type="button" data-mode="dusk" aria-pressed="false"><span class="sw" style="--a:#1d1828;--b:#e9e2f5;--c:#c9a6ff"></span>Dusk</button>
         <button type="button" data-mode="contrast" aria-pressed="false"><span class="sw" style="--a:#000;--b:#fff;--c:#ffe14d"></span>High contrast</button>
         <button type="button" data-mode="mono" aria-pressed="false"><span class="sw" style="--a:#000;--b:#ededed;--c:#888"></span>Monochrome</button>
         <button type="button" data-mode="protan" aria-pressed="false"><span class="sw" style="--a:#0d1117;--b:#f0f2f5;--c:#56b4e9"></span>Protanopia</button>
