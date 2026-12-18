@@ -323,7 +323,7 @@ body{padding-bottom:var(--barh)}
 <aside>
   <h1 class="name">Luke Beard</h1>
   <p class="title">Associate Software Engineer, ASRC Federal</p>
-  <div class="intro"><p>I am extremely excited to begin my career as a software engineer and contribute to something mission-critical and meaningful.</p></div>
+  
   <p class="side-link"><a href="https://www.linkedin.com/in/rdqd5hcyxili/">LinkedIn</a></p>
   <nav>
     <ul class="toc">
@@ -396,7 +396,7 @@ body{padding-bottom:var(--barh)}
 <section id="research" class="panel">
   <div class="block" id="research-notes">
     <h2>Research</h2>
-    <p class="lead">My undergraduate research was on how smart contracts could be used to irrevocably pollute the Ethereum blockchain with easily indexed, accessible, and immutable content. My research was conducted over 2 semesters, both with a full course load, and it resulted in two first-author IEEE papers presented at an international conference and a domestic conference.</p><p>Even though I've worked on this topic for over a year, I still explain it differently every time: too many words, too few words, or making my work sound less important than it is. It's not groundbreaking, market-exploding, or trust-annihilating work, but it is timely, and in my eyes it's a real issue.</p>
+    <p class="lead">My undergraduate research was on how smart contracts could be used to irrevocably pollute the Ethereum blockchain with easily indexed, accessible, and immutable content. My research was conducted over two semesters, both with a full course load, and it resulted in two first-author IEEE papers presented at an international conference and a domestic conference.</p><p>Even though I've worked on this topic for over a year, I still explain it differently every time: too many words, too few words, or making my work sound less important than it is. It's not groundbreaking, market-exploding, or trust-annihilating work, but it is timely, and in my eyes it's a real issue.</p>
     <p>The architecture I built is called DarkChain (like the dark web, or, as a fellow conference attendee suggested, a dark blockchain). It's a set of three Ethereum smart contracts that split up the work and the storage, so there's no single point that can be taken down. One contract stores file content in hexadecimal along with a few identifiers, like the file's MIME type and the number of parts the data was split into. A second contract stores the general category, or "tag," that those data contracts make up and the address associated with that contract. A third serves as the master catalog and holds the addresses of those tag contracts.</p>
     <figure class="arch" aria-label="Diagram of DarkChain's three contract tiers and how they are deployed and read">
       <div class="lane write"><span><b>Deployment</b> (one time, paid in gas by the deployer)</span><span class="rail" aria-hidden="true"></span></div>
@@ -423,8 +423,8 @@ body{padding-bottom:var(--barh)}
       <div class="trie"><b>All three contracts are stored in Ethereum's State Trie.</b> Every full node keeps a copy of the State Trie, and there were approximately 14,000 full nodes in early 2026. Deleting the registry entry does not delete the stored data.</div>
     </figure>
 
-    <p>On the Sepolia testnet, the marginal cost of storing data was approximately $1.18 per kilobyte, paid once at deployment. Retrieving a single-chunk file took under one second and required no wallet or gas. A 1.177 MB file took approximately 15 seconds to reconstruct with a sequential retriever.</p><p>The PST paper focused on the architecture of DarkChain, and the CNS paper focused on the measured results and what effect an actual deployment of this system could have on not only the cryptocurrency ecosystem, but the entire financial market as a whole.</p><p>Under the guidance of my advisor, Dr. Ivanov, I researched the problem, designed and implemented the contracts and retrieval scripts, conducted extensive testing measuring gas limits, data upload limits, and retrieval times, among a whole mess of other metrics.&nbsp;</p>
-    <p>I researched the problem, designed and implemented the contracts and retrieval scripts, tested them on the Sepolia testnet, and wrote both papers as first author.</p>
+    <p>On the Sepolia testnet, the marginal cost of storing data was approximately $1.18 per kilobyte, paid once at deployment. Retrieving a single-chunk file took under one second and required no wallet or gas. A 1.177 MB file took approximately 15 seconds to reconstruct with a sequential retriever.</p><p>The PST paper focused on the architecture of DarkChain, and the CNS paper focused on the measured results and what effect an actual deployment of this system could have on Ethereum and the broader cryptocurrency market.</p><p>Under the guidance of my advisor, Dr. Ivanov, I researched the problem, designed and implemented the contracts and retrieval scripts, conducted extensive testing measuring gas limits, data upload limits, and retrieval times, among many other metrics.&nbsp;</p>
+    
   </div>
   <div class="block" id="papers">
     <h2>Papers</h2>
