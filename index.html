@@ -17,11 +17,19 @@
   --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
   --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
+:root{--accent:var(--text);--zoom:1}
 :root[data-theme="light"]{--bg:#ffffff;--text:#111111}
+:root[data-theme="contrast"]{--bg:#000000;--text:#ffffff;--accent:#ffe14d;--rule:color-mix(in srgb,#ffffff 55%,#000000);--muted:#ffffff;--faint:color-mix(in srgb,#ffffff 85%,#000000)}
+:root[data-theme="protan"]{--bg:#0d1117;--text:#f0f2f5;--accent:#56b4e9}
+:root[data-theme="deutan"]{--bg:#111111;--text:#f2f2f2;--accent:#e69f00}
+:root[data-theme="tritan"]{--bg:#121212;--text:#f2f2f2;--accent:#ff7a6b}
+:root[data-theme="mono"]{--bg:#000000;--text:#ededed}
+:root[data-theme="mono"] iframe,:root[data-theme="mono"] img{filter:grayscale(1)}
+.layout{zoom:var(--zoom)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--serif);font-size:18px;line-height:1.6}
-a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-decoration-thickness:1px}
+a{color:var(--accent);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{color:var(--hover);text-decoration-color:var(--hover)}
 p{margin:0 0 16px}
 
@@ -41,7 +49,7 @@ aside{position:sticky;top:0;align-self:start;height:calc(100vh - var(--barh));ov
 .toc a:hover::before,.toc a:focus-visible::before{width:36px}
 .toc a:hover span,.toc a:focus-visible span{transform:translateX(6px);letter-spacing:.02em}
 .toc a.on{color:var(--text);font-weight:600}
-.toc a.on::before{width:48px;height:2px}
+.toc a.on::before{width:48px;height:2px;background:var(--accent)}
 .toc a.on:hover::before{width:60px}
 @media (prefers-reduced-motion:reduce){.toc a,.toc a::before,.toc a span{transition:none}}
 .side-foot{margin-top:auto;font-family:var(--sans);font-size:15px}
@@ -119,7 +127,7 @@ dl.bg dd.todo-award{color:var(--faint);font-style:italic}
   .toc li{flex:none}
   .toc a{padding:6px 0;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-10px}
   .toc a::before{display:none}
-  .toc a.on{border-bottom-color:var(--text)}
+  .toc a.on{border-bottom-color:var(--accent)}
   html.tabs main{min-height:0}
   aside{display:contents}
   aside > *{min-width:0;max-width:100%}
@@ -229,14 +237,83 @@ body{padding-bottom:var(--barh)}
 .m-stage.dragging{cursor:grabbing;user-select:none}
 .m-stage.dragging iframe{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.m-btn{transition:none}}
+
+.a11y{position:fixed;top:16px;right:16px;z-index:60;font-family:var(--sans);font-size:14px;line-height:1.4}
+.a11y-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s,border-color .2s}
+.a11y-btn:hover,.a11y-btn[aria-expanded="true"]{border-color:var(--text);transform:scale(1.05)}
+.a11y-btn svg{width:24px;height:24px}
+.a11y-panel{position:absolute;top:54px;right:0;width:330px;max-width:calc(100vw - 32px);max-height:calc(100vh - 86px - var(--barh));overflow-y:auto;background:#f4f4f4;color:#111;border:1px solid #cfcfcf;border-radius:10px;box-shadow:0 12px 36px rgba(0,0,0,.35);padding:6px 16px 14px}
+.a11y-panel[hidden]{display:none}
+.a-sec{padding:12px 0;border-bottom:1px solid #dcdcdc}
+.a-sec h3{font-size:12px;font-weight:600;color:#444;margin:0 0 8px;text-transform:none;font-family:var(--sans)}
+.a-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.a11y-panel button,.a11y-panel select{font:inherit;color:#111;background:#fff;border:1px solid #bdbdbd;border-radius:6px;padding:6px 10px;cursor:pointer}
+.a11y-panel button:hover:not(:disabled),.a11y-panel select:hover{border-color:#777}
+.a11y-panel button:disabled{opacity:.45;cursor:default}
+.a11y-panel button:focus-visible,.a11y-panel select:focus-visible{outline:2px solid #1a5fd0;outline-offset:1px}
+.a11y-panel output{min-width:48px;text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
+.a11y-panel .a-link{background:none;border:0;padding:4px 0;text-decoration:underline;text-decoration-color:#aaa;text-underline-offset:3px;color:#333}
+.a-note{font-size:12.5px;color:#555;margin:8px 0 0}
+.a-inline{display:flex;gap:8px;align-items:center;margin-top:8px}
+.a11y .modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
+.a11y .modes button{display:flex;align-items:center;gap:8px;text-align:left;text-decoration:none;color:#111;padding:6px 8px}
+.a11y .modes button[aria-pressed="true"]{border-color:#111;box-shadow:inset 0 0 0 1px #111;font-weight:600;text-decoration:none}
+.sw{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid #999;background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50% 100%);position:relative}
+.sw::after{content:"";position:absolute;right:-2px;bottom:-2px;width:9px;height:9px;border-radius:50%;background:var(--c,transparent);border:1px solid rgba(0,0,0,.25)}
+.sw[style*="--c:none"]::after{display:none}
+.a11y .mixer{margin-top:10px;background:#fff}
+.a-foot{display:flex;justify-content:flex-end;padding-top:10px}
+@media (max-width:900px){.a11y{top:10px;right:10px}.a11y-btn{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){.a11y-btn{transition:none}}
+.speaking-hl{background:color-mix(in srgb,var(--accent) 25%,transparent)}
 </style>
 </head>
 <body>
-<header class="music" id="music" data-yt-list="PLQ0i-WiuH5vQ" data-yt-video="" aria-label="Music player">
+<div class="a11y" id="a11y">
+  <button type="button" class="a11y-btn" id="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility options"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10.25"/><circle cx="12" cy="6.9" r="1.35" fill="currentColor" stroke="none"/><path d="M6.6 9.6c1.8.55 3.6.8 5.4.8s3.6-.25 5.4-.8"/><path d="M12 10.4v3.6"/><path d="M9.2 18.4 12 14l2.8 4.4"/></svg></button>
+  <div class="a11y-panel" id="a11y-panel" role="dialog" aria-label="Accessibility options" hidden>
+    <div class="a-sec">
+      <h3>Magnify</h3>
+      <div class="a-row"><button type="button" id="z-out" aria-label="Make text smaller">A&#8722;</button><output id="z-val" aria-live="polite">100%</output><button type="button" id="z-in" aria-label="Make text larger">A+</button><button type="button" class="a-link" id="z-reset">Reset</button></div>
+    </div>
+    <div class="a-sec" id="a-speech">
+      <h3>Read aloud</h3>
+      <div class="a-row"><button type="button" id="s-play">Read this tab</button><button type="button" id="s-pause" disabled>Pause</button><button type="button" id="s-stop" disabled>Stop</button></div>
+      <label class="a-inline">Speed <select id="s-rate"><option value="0.8">Slow</option><option value="1" selected>Normal</option><option value="1.25">Fast</option></select></label>
+      <p class="a-note" id="s-note">To read only part of the page, select that text first.</p>
+    </div>
+    <div class="a-sec">
+      <h3>Translate</h3>
+      <div class="a-row"><select id="t-lang" aria-label="Language"><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="pt">Portuguese</option><option value="it">Italian</option><option value="pl">Polish</option><option value="ru">Russian</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="zh-CN">Chinese (Simplified)</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="vi">Vietnamese</option><option value="tl">Filipino</option></select><button type="button" id="t-go">Translate</button></div>
+      <p class="a-note" id="t-note">Opens a translated copy of this page in Google Translate.</p>
+    </div>
+    <div class="a-sec">
+      <h3>Colors</h3>
+      <div class="modes" role="group" aria-label="Color mode">
+        <button type="button" data-mode="dark" aria-pressed="true"><span class="sw" style="--a:#000;--b:#f2f2f2;--c:none"></span>Dark</button>
+        <button type="button" data-mode="light" aria-pressed="false"><span class="sw" style="--a:#fff;--b:#111;--c:none"></span>Light</button>
+        <button type="button" data-mode="contrast" aria-pressed="false"><span class="sw" style="--a:#000;--b:#fff;--c:#ffe14d"></span>High contrast</button>
+        <button type="button" data-mode="mono" aria-pressed="false"><span class="sw" style="--a:#000;--b:#ededed;--c:#888"></span>Monochrome</button>
+        <button type="button" data-mode="protan" aria-pressed="false"><span class="sw" style="--a:#0d1117;--b:#f0f2f5;--c:#56b4e9"></span>Protanopia</button>
+        <button type="button" data-mode="deutan" aria-pressed="false"><span class="sw" style="--a:#111;--b:#f2f2f2;--c:#e69f00"></span>Deuteranopia</button>
+        <button type="button" data-mode="tritan" aria-pressed="false"><span class="sw" style="--a:#121212;--b:#f2f2f2;--c:#ff7a6b"></span>Tritanopia</button>
+        <button type="button" data-mode="custom" aria-pressed="false" aria-controls="mixer"><span class="sw" style="--a:#c33;--b:#3a6;--c:#36c"></span>Custom</button>
+      </div>
+      <div class="mixer" id="mixer" hidden="">
+      <label>Text <input type="color" id="c-text" value="#f2f2f2"></label>
+      <label>Background <input type="color" id="c-bg" value="#000000"></label>
+      <div class="ratio" aria-live="polite"><span>Contrast <b id="ratio">21:1</b></span><span class="grade" id="grade">Excellent</span></div>
+      <div class="row"><button type="button" id="swap">Swap</button><button type="button" id="reset">Reset</button></div>
+    </div>
+    </div>
+    <div class="a-foot"><button type="button" class="a-link" id="a-reset-all">Reset all settings</button></div>
+  </div>
+</div>
+<header class="music is-list" id="music" data-yt-list="PLQ0i-WiuH5vQ" data-yt-video="" aria-label="Music player">
   <div class="music-row">
-    <button type="button" class="m-btn" id="m-play" aria-label="Play music"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3 1.5v9l7.5-4.5z" fill="currentColor"/><g class="i-pause" fill="currentColor"><rect x="2.5" y="1.5" width="2.6" height="9" rx=".4"/><rect x="6.9" y="1.5" width="2.6" height="9" rx=".4"/></g></svg></button>
-    <button type="button" class="m-btn m-small m-list-only m-when-open" id="m-prev" aria-label="Previous song"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10 2v8L4.5 6z M2 2h1.6v8H2z" fill="currentColor"/></svg></button>
-    <button type="button" class="m-btn m-small m-list-only m-when-open" id="m-next" aria-label="Next song"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2v8l5.5-4z M8.4 2H10v8H8.4z" fill="currentColor"/></svg></button>
+    <button type="button" class="m-btn" id="m-play" aria-label="Play music"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-play" d="M3 1.5v9l7.5-4.5z" fill="currentColor"></path><g class="i-pause" fill="currentColor"><rect x="2.5" y="1.5" width="2.6" height="9" rx=".4"></rect><rect x="6.9" y="1.5" width="2.6" height="9" rx=".4"></rect></g></svg></button>
+    <button type="button" class="m-btn m-small m-list-only m-when-open" id="m-prev" aria-label="Previous song"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10 2v8L4.5 6z M2 2h1.6v8H2z" fill="currentColor"></path></svg></button>
+    <button type="button" class="m-btn m-small m-list-only m-when-open" id="m-next" aria-label="Next song"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2v8l5.5-4z M8.4 2H10v8H8.4z" fill="currentColor"></path></svg></button>
     <span class="m-title" id="m-title" aria-live="polite">Play my playlist</span>
     <button type="button" class="m-close m-when-open" id="m-close">Close</button>
   </div>
@@ -259,17 +336,6 @@ body{padding-bottom:var(--barh)}
   </nav>
   <div class="side-foot">
     <a href="https://www.linkedin.com/in/YOUR-HANDLE">LinkedIn</a>
-    <div class="modes" role="group" aria-label="Reading colors">
-      <button type="button" data-mode="dark" aria-pressed="true">Dark</button>
-      <button type="button" data-mode="light" aria-pressed="false">Light</button>
-      <button type="button" data-mode="custom" aria-pressed="false" aria-controls="mixer">Your colors</button>
-    </div>
-    <div class="mixer" id="mixer" hidden="">
-      <label>Text <input type="color" id="c-text" value="#f2f2f2"></label>
-      <label>Background <input type="color" id="c-bg" value="#000000"></label>
-      <div class="ratio" aria-live="polite"><span>Contrast <b id="ratio">0:1</b></span><span class="grade" id="grade"></span></div>
-      <div class="row"><button type="button" id="swap">Swap</button><button type="button" id="reset">Reset</button></div>
-    </div>
   </div>
 </aside>
 
@@ -279,8 +345,8 @@ body{padding-bottom:var(--barh)}
   <div class="pair">
   <div class="block" id="about-me">
     <h2>About</h2>
-    <p>I like crypto, and I think blockchain technology is really cool. But I think crypto itself is mostly hype, and I don't think it will last, even though the idea of a decentralized currency is awesome. The world just isn't ready for it. There isn't enough adoption, memecoins and scams are everywhere, people already see crypto as mainly for illegal use and not trustworthy, and there's nowhere near as much regulation as there is for real currency.</p>
-    <p>Outside of work, I love playing guitar, mostly a 7-string in alternate tunings, and Escape from Tarkov.</p>
+    <p>I am a twice-published cybersecurity researcher and an Associate Software Engineer at ASRC Federal. I enjoy working on meaningful projects and contributing to something I believe in, like my research on cryptocurrency and my work supporting the U.S. Navy.&nbsp;</p>
+    <p>Outside of work, I'm an avid guitar player, animal lover, and I play all sorts of RPGs and FPS games. My favorite game series' are Fallout and The Elder Scrolls. Click on the little play button at the bottom of my page to hear some songs I've been into lately!</p>
   </div>
   <div class="block" id="background">
     <h2>Background</h2>
@@ -288,7 +354,7 @@ body{padding-bottom:var(--barh)}
       <div><dt>Education</dt><dd>B.S. in Computer Science, Rowan University, December 2026</dd></div>
       <div><dt>Built DarkChain with</dt><dd>Solidity, JavaScript (Node.js and Web3.js), the Ethereum Sepolia testnet, LaTeX</dd></div>
       <div><dt>Also work in</dt><dd>Java, Python, C++, C, Go</dd></div>
-      <div><dt>Awards</dt><dd class="todo-award">List your awards here, one per line.</dd></div>
+      <div><dt>Awards</dt><dd class="">Computer Science Research Ambassador, Rowan University, Fall 2025 and Fall 2026</dd></div>
     </dl>
   </div>
   </div>
@@ -336,13 +402,13 @@ body{padding-bottom:var(--barh)}
           <div class="card"><h4>Registry</h4><code>SearchContract</code><p>Maps a readable tag to a manifest address.</p></div>
           <div class="step read"><span class="num">1</span><span>Look up the tag to get the manifest address.</span></div>
         </div>
-        <div class="link l1" aria-hidden="true"><svg viewBox="0 0 30 14"><line x1="0" y1="7" x2="23" y2="7" stroke="currentColor" stroke-width="1.5"/><path d="M22 2 L30 7 L22 12 Z" fill="currentColor"/></svg></div>
+        <div class="link l1" aria-hidden="true"><svg viewBox="0 0 30 14"><line x1="0" y1="7" x2="23" y2="7" stroke="currentColor" stroke-width="1.5"></line><path d="M22 2 L30 7 L22 12 Z" fill="currentColor"></path></svg></div>
         <div class="tier t2">
           <div class="step write"><span class="num">2</span><span>Create the manifest and link the storage contracts.</span></div>
           <div class="card"><h4>Manifest</h4><code>TagContract</code><p>Lists the storage contracts that make up one file.</p></div>
           <div class="step read"><span class="num">2</span><span>Read the list of storage addresses, in order.</span></div>
         </div>
-        <div class="link l2" aria-hidden="true"><svg viewBox="0 0 30 14"><line x1="0" y1="7" x2="23" y2="7" stroke="currentColor" stroke-width="1.5"/><path d="M22 2 L30 7 L22 12 Z" fill="currentColor"/></svg></div>
+        <div class="link l2" aria-hidden="true"><svg viewBox="0 0 30 14"><line x1="0" y1="7" x2="23" y2="7" stroke="currentColor" stroke-width="1.5"></line><path d="M22 2 L30 7 L22 12 Z" fill="currentColor"></path></svg></div>
         <div class="tier t3">
           <div class="step write"><span class="num">1</span><span>Create storage contracts and write the file in hex chunks.</span></div>
           <div class="card stack"><span class="times">× n</span><h4>Storage</h4><code>DataContract</code><p>Holds the raw bytes, the MIME type, and its part number.</p></div>
@@ -431,7 +497,7 @@ body{padding-bottom:var(--barh)}
     root.style.removeProperty('--text');
     root.style.removeProperty('--bg');
     root.removeAttribute('data-theme');
-    if(m==='light') root.setAttribute('data-theme','light');
+    if(m&&m!=='dark'&&m!=='custom') root.setAttribute('data-theme',m);
     if(m==='custom') applyCustom();
     mixer.hidden=m!=='custom';
     buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m));});
@@ -442,7 +508,7 @@ body{padding-bottom:var(--barh)}
     var saved=JSON.parse(load('colors')||'null');
     if(saved&&saved.text&&saved.bg){cText.value=saved.text;cBg.value=saved.bg;}
   }catch(e){}
-  setMode(load('mode')||'dark');
+  var m0=load('mode');setMode(buttons.some(function(b){return b.dataset.mode===m0;})?m0:'dark');
 
   buttons.forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode);});});
   cText.addEventListener('input',applyCustom);
@@ -488,6 +554,59 @@ body{padding-bottom:var(--barh)}
   window.addEventListener('hashchange',function(){var h=fromHash();if(h)show(h);});
   show(fromHash()||ids[0]);
   window.showTab=show;
+  (function(){
+    var btn=document.getElementById('a11y-btn'), panel=document.getElementById('a11y-panel');
+    function openP(o){panel.hidden=!o;btn.setAttribute('aria-expanded',String(o));if(o){var f=panel.querySelector('button,select');if(f)f.focus();}}
+    btn.addEventListener('click',function(){openP(panel.hidden);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){openP(false);btn.focus();}});
+    document.addEventListener('pointerdown',function(e){if(!panel.hidden&&!e.target.closest('#a11y'))openP(false);});
+
+    var Z=[1,1.15,1.3,1.5,1.75,2], zi=0, zv=document.getElementById('z-val');
+    function setZ(i,store){zi=Math.max(0,Math.min(Z.length-1,i));root.style.setProperty('--zoom',Z[zi]);zv.textContent=Math.round(Z[zi]*100)+'%';document.getElementById('z-out').disabled=zi===0;document.getElementById('z-in').disabled=zi===Z.length-1;if(store)save('zoom',String(zi));}
+    document.getElementById('z-in').addEventListener('click',function(){setZ(zi+1,true);});
+    document.getElementById('z-out').addEventListener('click',function(){setZ(zi-1,true);});
+    document.getElementById('z-reset').addEventListener('click',function(){setZ(0,true);});
+    setZ(parseInt(load('zoom')||'0',10)||0,false);
+
+    var synth=window.speechSynthesis, sp=document.getElementById('s-play'), sPause=document.getElementById('s-pause'), sStop=document.getElementById('s-stop'), rate=document.getElementById('s-rate'), queue=[], speaking=false;
+    if(!synth||!window.SpeechSynthesisUtterance){document.getElementById('a-speech').hidden=true;}
+    else{
+      var r0=load('rate');if(r0)rate.value=r0;rate.addEventListener('change',function(){save('rate',rate.value);});
+      function chunks(t){var out=[],cur='';t.replace(/\s+/g,' ').split(/(?<=[.!?:;])\s+/).forEach(function(s){if((cur+' '+s).length>220&&cur){out.push(cur);cur=s;}else cur=cur?cur+' '+s:s;});if(cur)out.push(cur);return out;}
+      function textToRead(){
+        var sel=String(getSelection()||'').trim(); if(sel) return sel;
+        var sec=document.querySelector('main > section.active')||document.querySelector('main');
+        var c=sec.cloneNode(true);[].slice.call(c.querySelectorAll('[aria-hidden="true"],details:not([open]) > p,.num,code')).forEach(function(n){n.remove();});
+        [].slice.call(c.querySelectorAll('h2,h3,h4,p,li,dt,dd,.step,.when,.lane,.trie,summary')).forEach(function(n){n.insertAdjacentText('beforeend','. ');});
+        return c.textContent.replace(/\.\s*\./g,'.');
+      }
+      function next(){
+        if(!queue.length){stopS();return;}
+        var u=new SpeechSynthesisUtterance(queue.shift());u.rate=parseFloat(rate.value)||1;u.lang=document.documentElement.lang||'en';
+        u.onend=function(){if(speaking)next();};u.onerror=function(){if(speaking)next();};synth.speak(u);
+      }
+      function stopS(){speaking=false;queue=[];try{synth.cancel();}catch(e){}sp.disabled=false;sPause.disabled=true;sStop.disabled=true;sPause.textContent='Pause';}
+      sp.addEventListener('click',function(){stopS();queue=chunks(textToRead());if(!queue.length)return;speaking=true;sp.disabled=true;sPause.disabled=false;sStop.disabled=false;next();});
+      sPause.addEventListener('click',function(){if(synth.paused){synth.resume();sPause.textContent='Pause';}else{synth.pause();sPause.textContent='Resume';}});
+      sStop.addEventListener('click',stopS);
+      window.addEventListener('pagehide',stopS);
+      links.forEach(function(l){l.addEventListener('click',function(){if(speaking)stopS();});});
+    }
+
+    var tl=document.getElementById('t-lang'), tn=document.getElementById('t-note');
+    var l0=load('tlang');if(l0)tl.value=l0;
+    document.getElementById('t-go').addEventListener('click',function(){
+      save('tlang',tl.value);
+      if(!/^https?:$/.test(location.protocol)){tn.textContent='Translation works on the published site, not on a file opened from your computer.';return;}
+      window.open('https://translate.google.com/translate?sl=auto&tl='+encodeURIComponent(tl.value)+'&u='+encodeURIComponent(location.href.split('#')[0]),'_blank','noopener');
+    });
+
+    document.getElementById('a-reset-all').addEventListener('click',function(){
+      setZ(0,true);if(synth)try{synth.cancel();}catch(e){}
+      cText.value=DEFAULT.text;cBg.value=DEFAULT.bg;try{localStorage.removeItem('colors');}catch(e){}
+      setMode('dark');
+    });
+  })();
   var music=document.getElementById('music'), mTitle=document.getElementById('m-title');
   var ytp=null;
   function barH(){root.style.setProperty('--barh',(music.hidden?0:music.offsetHeight)+'px');}
@@ -589,7 +708,7 @@ body{padding-bottom:var(--barh)}
   })();
   /* Edit mode: on when opened as a local file, or with #edit in the address. Never saved into the page. */
   var params=location.hash==='#edit';
-  if(location.protocol==='file:'||params) startEditing();
+  if(location.protocol==='file:'||params||root.hasAttribute('data-edit')) startEditing();
 
   function startEditing(){
     root.classList.add('editing');
@@ -650,10 +769,10 @@ body{padding-bottom:var(--barh)}
       [].slice.call(copy.querySelectorAll('main > section')).forEach(function(x){x.classList.remove('active');if(!x.getAttribute('class'))x.removeAttribute('class');});
       [].slice.call(copy.querySelectorAll('main h2[tabindex]')).forEach(function(h){h.removeAttribute('tabindex');});
       if(!copy.getAttribute('class'))copy.removeAttribute('class');
-      copy.removeAttribute('data-theme');copy.removeAttribute('style');
+      copy.removeAttribute('data-theme');copy.removeAttribute('style');copy.removeAttribute('data-edit');
       [].slice.call(copy.querySelectorAll('.toc a')).forEach(function(a){a.classList.remove('on');a.removeAttribute('aria-current');if(!a.getAttribute('class'))a.removeAttribute('class');});
       [].slice.call(copy.querySelectorAll('.modes button')).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode==='dark'));});
-      var mx=copy.querySelector('#mixer');if(mx)mx.setAttribute('hidden','');
+      var mx=copy.querySelector('#mixer');if(mx)mx.setAttribute('hidden','');var ap=copy.querySelector('#a11y-panel');if(ap)ap.setAttribute('hidden','');var ab=copy.querySelector('#a11y-btn');if(ab)ab.setAttribute('aria-expanded','false');var zv2=copy.querySelector('#z-val');if(zv2)zv2.textContent='100%';[].slice.call(copy.querySelectorAll('#a11y button:disabled')).forEach(function(b){if(b.id!=='s-pause'&&b.id!=='s-stop')b.removeAttribute('disabled');});var spn=copy.querySelector('#a-speech');if(spn)spn.removeAttribute('hidden');
       var mu=copy.querySelector('#music');if(mu){mu.classList.remove('open','playing');var stg=mu.querySelector('.m-stage');if(stg){stg.removeAttribute('style');stg.classList.remove('dragging');var pl=stg.querySelector('#m-player');if(pl)pl.outerHTML='<div id="m-player"></div>';}var tt=mu.querySelector('#m-title');if(tt)tt.textContent=mu.getAttribute('data-yt-list')?'Play my playlist':'Play my song';}
       [].slice.call(copy.querySelectorAll('script[src]')).forEach(function(n){n.remove();});
       [].slice.call(copy.querySelectorAll('details[open]')).forEach(function(d){d.removeAttribute('open');});
@@ -669,6 +788,7 @@ body{padding-bottom:var(--barh)}
   }
 })();
 </script>
+
 
 
 </body></html>
