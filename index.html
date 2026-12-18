@@ -128,7 +128,7 @@ details p{font-size:16px;line-height:1.65;color:var(--muted);margin:12px 0 0;pad
 .updates li:last-child{border-bottom:1px solid var(--rule)}
 .updates time{font-family:var(--sans);font-size:14px;color:var(--faint);padding-top:3px}
 .updates p{margin:0}
-.when,.updates time{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:5px;transition:color .2s}
+.when,.updates time{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--accent);padding-top:5px;transition:color .2s}
 .updates li,.entry{position:relative;border:0!important}
 .updates li::before,.entry::before{content:"";position:absolute;left:164px;top:0;bottom:0;width:1px;background:var(--rule)}
 .updates li:first-child::before,#work .entry:first-of-type::before{top:24px}
@@ -148,7 +148,8 @@ details p{font-size:16px;line-height:1.65;color:var(--muted);margin:12px 0 0;pad
 .updates li:hover::after{background:var(--accent);transform:scale(1.7);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 25%,transparent)}
 .updates li:hover time{font-weight:700}
 .entry:hover::after{background:var(--accent);transform:scale(1.25)}
-.updates li:hover time,.entry:hover .when{color:var(--accent)}
+.updates li:hover time,.entry:hover .when{color:var(--text)}
+.when .where{display:block;margin-top:4px;font-weight:400;letter-spacing:.06em;color:var(--muted)}
 .now{display:block;margin-top:2px;position:relative;padding-left:14px;color:var(--accent)}
 .now::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-4px;border-radius:50%;background:var(--accent);animation:now-pulse 2s ease-out infinite}
 @keyframes now-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}100%{box-shadow:0 0 0 8px transparent}}
@@ -157,7 +158,7 @@ details p{font-size:16px;line-height:1.65;color:var(--muted);margin:12px 0 0;pad
 dl.bg{margin:0}
 dl.bg div{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:14px 0;border-top:1px solid var(--rule)}
 dl.bg div:last-child{border-bottom:1px solid var(--rule)}
-dl.bg dt{font-family:var(--sans);font-size:14px;color:var(--faint);padding-top:3px}
+dl.bg dt{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--accent);padding-top:5px}
 dl.bg dd{margin:0}
 dl.bg dd.todo-award{color:var(--faint);font-style:italic}
 
@@ -486,7 +487,7 @@ body{padding-bottom:var(--barh)}
     <h2>Papers</h2>
 
     <div class="entry paper">
-      <div class="when">IEEE PST 2026<br>Ottawa, Ontario, Canada</div>
+      <div class="when">IEEE PST 2026<span class="where">Ottawa, Ontario, Canada</span></div>
       <div>
         <h3>DarkChain: Weaponizing the Ethereum State Trie as a Censorship-Resistant Distribution Network for Illicit Content</h3>
         <p class="cite">Luke Beard and Nikolay Ivanov. 23rd International Conference on Privacy, Security and Trust. Acceptance rate 23.3%. Forthcoming in IEEE Xplore.</p>
@@ -499,7 +500,7 @@ body{padding-bottom:var(--barh)}
     </div>
 
     <div class="entry paper">
-      <div class="when">IEEE CNS 2026<br>Newark, Delaware, US</div>
+      <div class="when">IEEE CNS 2026<span class="where">Newark, Delaware, US</span></div>
       <div>
         <h3>Indexed and Inevictable: An Empirical Threat Analysis of Searchable On-Chain Content Hosting on Ethereum</h3>
         <p class="cite">Luke Beard and Nikolay Ivanov. IEEE Conference on Communications and Network Security. Acceptance rate 27.3%. <a href="https://doi.org/10.1109/CNS69863.2026.11720897">doi:10.1109/CNS69863.2026.11720897</a></p>
