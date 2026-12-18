@@ -267,11 +267,10 @@ body{padding-bottom:var(--barh)}
 @media (prefers-reduced-motion:reduce){.a11y-btn{transition:none}}
 .speaking-hl{background:color-mix(in srgb,var(--accent) 25%,transparent)}
 
-.name{animation:name-hue 12s linear infinite}
-:root[data-theme="light"] .name{animation-name:name-hue-light}
-:root[data-theme="mono"] .name,:root[data-theme="contrast"] .name{animation:none;color:var(--text)}
-@keyframes name-hue{0%{color:hsl(0 85% 72%)}17%{color:hsl(30 85% 72%)}33%{color:hsl(60 85% 72%)}50%{color:hsl(130 85% 72%)}67%{color:hsl(200 85% 72%)}83%{color:hsl(280 85% 72%)}100%{color:hsl(0 85% 72%)}}
-@keyframes name-hue-light{0%{color:hsl(0 85% 38%)}17%{color:hsl(30 85% 38%)}33%{color:hsl(60 85% 38%)}50%{color:hsl(130 85% 38%)}67%{color:hsl(200 85% 38%)}83%{color:hsl(280 85% 38%)}100%{color:hsl(0 85% 38%)}}
+.name{display:inline-block;background-image:linear-gradient(90deg,hsl(0 85% 72%),hsl(30 85% 72%),hsl(60 85% 72%),hsl(130 85% 72%),hsl(200 85% 72%),hsl(280 85% 72%),hsl(0 85% 72%));background-size:200% 100%;background-repeat:repeat-x;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:name-ripple 12s linear infinite}
+:root[data-theme="light"] .name{background-image:linear-gradient(90deg,hsl(0 85% 38%),hsl(30 85% 38%),hsl(60 85% 38%),hsl(130 85% 38%),hsl(200 85% 38%),hsl(280 85% 38%),hsl(0 85% 38%))}
+:root[data-theme="mono"] .name,:root[data-theme="contrast"] .name{animation:none;background:none;color:var(--text);-webkit-text-fill-color:currentColor}
+@keyframes name-ripple{from{background-position:0 0}to{background-position:-200% 0}}
 </style>
 </head>
 <body>
