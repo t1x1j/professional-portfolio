@@ -113,6 +113,23 @@ details p{font-size:16px;line-height:1.65;color:var(--muted);margin:12px 0 0;pad
 .updates li:last-child{border-bottom:1px solid var(--rule)}
 .updates time{font-family:var(--sans);font-size:14px;color:var(--faint);padding-top:3px}
 .updates p{margin:0}
+.when,.updates time{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:5px;transition:color .2s}
+.updates li,.entry{position:relative;border:0!important}
+.updates li::before,.entry::before{content:"";position:absolute;left:164px;top:0;bottom:0;width:1px;background:var(--rule)}
+.updates li:first-child::before,#work .entry:first-of-type::before{top:24px}
+.updates li:last-child::before,#work .entry:last-child::before{bottom:auto;height:24px}
+.updates li::after,.entry::after{content:"";position:absolute;left:160px;top:20px;width:9px;height:9px;border-radius:50%;box-sizing:border-box;background:var(--bg);border:2px solid var(--accent);transition:background .2s,transform .2s}
+.entry::after{top:28px}
+.entry::before{top:0}
+#work .entry:first-of-type::before{top:32px}
+#work .entry:last-child::before{height:32px}
+.updates li:hover::after,.entry:hover::after{background:var(--accent);transform:scale(1.25)}
+.updates li:hover time,.entry:hover .when{color:var(--accent)}
+.now{display:block;margin-top:2px;position:relative;padding-left:14px;color:var(--accent)}
+.now::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-4px;border-radius:50%;background:var(--accent);animation:now-pulse 2s ease-out infinite}
+@keyframes now-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}100%{box-shadow:0 0 0 8px transparent}}
+@media (max-width:560px){.updates li::before,.entry::before{left:4px;top:0!important;bottom:0!important;height:auto!important}.updates li::after,.entry::after{left:0;top:19px}.updates li,.entry{padding-left:22px}.updates li:first-child::before,#work .entry:first-of-type::before{top:24px!important}}
+
 dl.bg{margin:0}
 dl.bg div{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:14px 0;border-top:1px solid var(--rule)}
 dl.bg div:last-child{border-bottom:1px solid var(--rule)}
@@ -367,7 +384,7 @@ body{padding-bottom:var(--barh)}
   <div class="block" id="work">
     <h2>Work</h2>
     <div class="entry">
-      <div class="when">January 2027 to Present</div>
+      <div class="when">Jan 2027 to <span class="now">Present</span></div>
       <div>
         <h3>Associate Software Engineer</h3>
         <p class="org">ASRC Federal</p>
