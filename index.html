@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<script>(function(){var m=null;try{m=localStorage.getItem("mode");}catch(e){}if(!m||m==="cream")document.documentElement.setAttribute("data-theme","cream");})();</script>
+<script>(function(){var m=null;try{m=localStorage.getItem("mode");}catch(e){}if(!m||m==="slate")document.documentElement.setAttribute("data-theme","slate");})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luke Beard</title>
@@ -45,9 +45,9 @@ aside{position:sticky;top:0;align-self:start;height:calc(100vh - var(--barh));ov
 .name{font-size:2.4rem;font-weight:700;line-height:1.1;margin:0 0 10px;letter-spacing:-.01em}
 .title{font-family:var(--sans);font-size:15px;color:var(--muted);margin:0 0 28px}
 .intro p{font-size:17px}
-.toc{font-family:var(--sans);font-size:15px;list-style:none;margin:28px 0 0;padding:0}
+.toc{font-family:var(--sans);font-size:20px;list-style:none;margin:28px 0 0;padding:0}
 .toc li{margin:0}
-.toc a{display:flex;align-items:center;gap:12px;padding:8px 0;color:var(--faint);text-decoration:none;transition:color .25s,opacity .25s}
+.toc a{display:flex;align-items:center;gap:12px;padding:10px 0;color:var(--muted);text-decoration:none;transition:color .25s,opacity .25s}
 .toc a::before{content:"";display:block;flex:none;width:16px;height:1px;background:currentColor;transition:width .35s cubic-bezier(.2,.8,.2,1),height .2s}
 .toc a span{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1),letter-spacing .35s cubic-bezier(.2,.8,.2,1)}
 .toc:hover a:not(:hover):not(.on){opacity:.45}
@@ -58,6 +58,9 @@ aside{position:sticky;top:0;align-self:start;height:calc(100vh - var(--barh));ov
 .toc a.on::before{width:48px;height:2px;background:var(--accent)}
 .toc a.on:hover::before{width:60px}
 @media (prefers-reduced-motion:reduce){.toc a,.toc a::before,.toc a span{transition:none}}
+.contact{margin:22px 0 0}
+@media (max-width:900px){.toc{font-size:17px}}
+.contact-h{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;border:0;padding:0}
 .side-link{font-family:var(--sans);font-size:15px;margin:0 0 4px}
 .modes{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:14px}
 .modes span{color:var(--faint)}
@@ -124,7 +127,16 @@ details p{font-size:16px;line-height:1.65;color:var(--muted);margin:12px 0 0;pad
 .entry::before{top:0}
 #work .entry:first-of-type::before{top:32px}
 #work .entry:last-child::before{height:32px}
-.updates li:hover::after,.entry:hover::after{background:var(--accent);transform:scale(1.25)}
+.updates li{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.updates li::after{transition:background .2s,transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.updates li time,.updates li p{transition:transform .25s cubic-bezier(.2,.8,.2,1),color .2s}
+.updates li:hover time,.updates li:hover p{transform:translateX(6px)}
+.updates:hover li:not(:hover){opacity:.45}
+.updates li{transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.updates li:hover p{color:var(--text)}
+.updates li:hover::after{background:var(--accent);transform:scale(1.7);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 25%,transparent)}
+.updates li:hover time{font-weight:700}
+.entry:hover::after{background:var(--accent);transform:scale(1.25)}
 .updates li:hover time,.entry:hover .when{color:var(--accent)}
 .now{display:block;margin-top:2px;position:relative;padding-left:14px;color:var(--accent)}
 .now::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-4px;border-radius:50%;background:var(--accent);animation:now-pulse 2s ease-out infinite}
@@ -319,9 +331,9 @@ body{padding-bottom:var(--barh)}
       <div class="modes" role="group" aria-label="Color mode">
         <button type="button" data-mode="dark" aria-pressed="false"><span class="sw" style="--a:#000;--b:#f2f2f2;--c:none"></span>Dark</button>
         <button type="button" data-mode="light" aria-pressed="false"><span class="sw" style="--a:#fff;--b:#111;--c:none"></span>Light</button>
-        <button type="button" data-mode="cream" aria-pressed="true"><span class="sw" style="--a:#f5efe0;--b:#2b2418;--c:#8a4b12"></span>Cream</button>
+        <button type="button" data-mode="cream" aria-pressed="false"><span class="sw" style="--a:#f5efe0;--b:#2b2418;--c:#8a4b12"></span>Cream</button>
         <button type="button" data-mode="sepia" aria-pressed="false"><span class="sw" style="--a:#e9dcc3;--b:#3b2f22;--c:#7a3e1d"></span>Sepia</button>
-        <button type="button" data-mode="slate" aria-pressed="false"><span class="sw" style="--a:#1c2330;--b:#dfe5ee;--c:#8fb8ff"></span>Slate</button>
+        <button type="button" data-mode="slate" aria-pressed="true"><span class="sw" style="--a:#1c2330;--b:#dfe5ee;--c:#8fb8ff"></span>Slate</button>
         <button type="button" data-mode="forest" aria-pressed="false"><span class="sw" style="--a:#14201a;--b:#e2ecdf;--c:#9fd49a"></span>Forest</button>
         <button type="button" data-mode="dusk" aria-pressed="false"><span class="sw" style="--a:#1d1828;--b:#e9e2f5;--c:#c9a6ff"></span>Dusk</button>
         <button type="button" data-mode="contrast" aria-pressed="false"><span class="sw" style="--a:#000;--b:#fff;--c:#ffe14d"></span>High contrast</button>
@@ -357,7 +369,7 @@ body{padding-bottom:var(--barh)}
   <h1 class="name">Luke Beard</h1>
   <p class="title">Associate Software Engineer, ASRC Federal</p>
   
-  <p class="side-link"><a href="https://www.linkedin.com/in/rdqd5hcyxili/">LinkedIn</a></p>
+  <div class="contact"><h2 class="contact-h">Contact</h2><p class="side-link"><a href="https://www.linkedin.com/in/rdqd5hcyxili/">LinkedIn</a></p></div>
   <nav>
     <ul class="toc">
       <li><a href="#about"><span>About</span></a></li>
@@ -412,7 +424,7 @@ body{padding-bottom:var(--barh)}
   <!-- UPDATES: newest first. To add one, copy a <li> block and change the date and text. -->
   <ol class="updates">
     <li><time datetime="2026-12">Dec 2026</time><p>Graduated from Rowan University with a B.S. in Computer Science.</p></li>
-    <li><time datetime="2026-12">Dec 2026</time><p>Was named a Computer Science Research Ambassador at Rowan University for Fall 2026.</p></li>
+    <li><time datetime="2026-12">Dec 2026</time><p>Was named a Computer Science Research Ambassador at Rowan University for the second year in a row, this time for Fall 2026.</p></li>
     <li><time datetime="2026-11">Nov 2026</time><p>“Indexed and Inevictable” is now on <a href="https://doi.org/10.1109/CNS69863.2026.11720897">IEEE Xplore</a>.</p></li>
     <li><time datetime="2026-10">Oct 2026</time><p>Accepted an offer to join ASRC Federal as an Associate Software Engineer.</p></li>
     <li><time datetime="2026-09">Sep 2026</time><p>Presented “Indexed and Inevictable” at IEEE CNS 2026 in Newark, Delaware.</p></li>
@@ -560,7 +572,7 @@ body{padding-bottom:var(--barh)}
     var saved=JSON.parse(load('colors')||'null');
     if(saved&&saved.text&&saved.bg){cText.value=saved.text;cBg.value=saved.bg;}
   }catch(e){}
-  var m0=load('mode');setMode(buttons.some(function(b){return b.dataset.mode===m0;})?m0:'cream');
+  var m0=load('mode');setMode(buttons.some(function(b){return b.dataset.mode===m0;})?m0:'slate');
 
   buttons.forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode);});});
   cText.addEventListener('input',applyCustom);
@@ -636,7 +648,7 @@ body{padding-bottom:var(--barh)}
     document.getElementById('a-reset-all').addEventListener('click',function(){
       setZ(0,true);
       cText.value=DEFAULT.text;cBg.value=DEFAULT.bg;try{localStorage.removeItem('colors');}catch(e){}
-      setMode('cream');setB(100,true);
+      setMode('slate');setB(100,true);
     });
   })();
   var music=document.getElementById('music'), mTitle=document.getElementById('m-title');
@@ -807,7 +819,7 @@ body{padding-bottom:var(--barh)}
       if(!copy.getAttribute('class'))copy.removeAttribute('class');
       copy.removeAttribute('data-theme');var br=copy.querySelector('#b-range');if(br)br.setAttribute('value','100');var bo=copy.querySelector('#b-val');if(bo)bo.textContent='100%';copy.removeAttribute('style');copy.removeAttribute('data-edit');
       [].slice.call(copy.querySelectorAll('.toc a')).forEach(function(a){a.classList.remove('on');a.removeAttribute('aria-current');if(!a.getAttribute('class'))a.removeAttribute('class');});
-      [].slice.call(copy.querySelectorAll('.modes button')).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode==='cream'));});
+      [].slice.call(copy.querySelectorAll('.modes button')).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode==='slate'));});
       var mx=copy.querySelector('#mixer');if(mx)mx.setAttribute('hidden','');var ap=copy.querySelector('#a11y-panel');if(ap)ap.setAttribute('hidden','');var ab=copy.querySelector('#a11y-btn');if(ab)ab.setAttribute('aria-expanded','false');var zv2=copy.querySelector('#z-val');if(zv2)zv2.textContent='100%';[].slice.call(copy.querySelectorAll('#a11y button:disabled')).forEach(function(b){b.removeAttribute('disabled');});
       var mu=copy.querySelector('#music');if(mu){mu.classList.remove('open','playing');var stg=mu.querySelector('.m-stage');if(stg){stg.removeAttribute('style');stg.classList.remove('dragging');var pl=stg.querySelector('#m-player');if(pl)pl.outerHTML='<div id="m-player"></div>';}var tt=mu.querySelector('#m-title');if(tt)tt.textContent=(mu.getAttribute('data-yt-list')||(mu.getAttribute('data-yt-video')||'').indexOf(',')>-1)?'Play my playlist':'Play my song';}
       [].slice.call(copy.querySelectorAll('script[src]')).forEach(function(n){n.remove();});
