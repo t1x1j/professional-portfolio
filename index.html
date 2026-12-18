@@ -168,6 +168,15 @@ dl.bg div{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:14px 0;b
 dl.bg div:last-child{border-bottom:1px solid var(--rule)}
 dl.bg dt{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--accent);padding-top:4px}
 dl.bg dd{margin:0}
+.todo-text{color:var(--faint);font-style:italic;border-left:2px dashed var(--rule);padding-left:12px}
+.project h4{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--accent);margin:22px 0 8px}
+.built{margin:0 0 8px;padding-left:20px}
+.built li{margin:0 0 8px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;background:#fff}
+.shots figcaption{font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:8px}
+@media (max-width:820px){.shots{grid-template-columns:1fr}}
 dl.bg dd.todo-award{color:var(--faint);font-style:italic}
 
 @media (max-width:1200px){
@@ -395,6 +404,7 @@ body{padding-bottom:var(--barh)}
       <li><a href="#about"><span>About</span><kbd aria-hidden="true"><span>1</span></kbd></a></li>
       <li><a href="#updates"><span>Updates</span><kbd aria-hidden="true"><span>2</span></kbd></a></li>
       <li><a href="#research"><span>Research</span><kbd aria-hidden="true"><span>3</span></kbd></a></li>
+      <li><a href="#projects"><span>Projects</span><kbd aria-hidden="true"><span>4</span></kbd></a></li>
     </ul>
   </nav>
 </aside>
@@ -414,7 +424,7 @@ body{padding-bottom:var(--barh)}
     <dl class="bg">
       <div><dt>Education</dt><dd>B.S. in Computer Science, Rowan University, December 2026</dd></div>
       <div><dt>Built DarkChain with</dt><dd>Solidity, JavaScript (Node.js and Web3.js), the Ethereum Sepolia testnet, LaTeX</dd></div>
-      <div><dt>Also work in</dt><dd>Java, Python, C++, C, Go</dd></div>
+      <div><dt>Also work in</dt><dd>Java, Python, Django, C++, C, Go</dd></div>
       <div><dt>Awards</dt><dd class="">Computer Science Research Ambassador, Rowan University, Fall 2025 and Fall 2026</dd></div>
     </dl>
   </div>
@@ -445,9 +455,11 @@ body{padding-bottom:var(--barh)}
   <ol class="updates">
     <li><time datetime="2026-12">Dec 2026</time><p>Graduated from Rowan University with a B.S. in Computer Science.</p></li>
     <li><time datetime="2026-12">Dec 2026</time><p>Was named a Computer Science Research Ambassador at Rowan University for the second time, this time for Fall 2026.</p></li>
+    <li><time datetime="2026-12">Dec 2026</time><p>Finished MindGrid, my senior project at Rowan University.</p></li>
     <li><time datetime="2026-11">Nov 2026</time><p>“Indexed and Inevictable” is now on <a href="https://doi.org/10.1109/CNS69863.2026.11720897">IEEE Xplore</a>.</p></li>
     <li><time datetime="2026-10">Oct 2026</time><p>Accepted an offer to join ASRC Federal as an Associate Software Engineer.</p></li>
     <li><time datetime="2026-09">Sep 2026</time><p>Presented “Indexed and Inevictable” at IEEE CNS 2026 in Newark, Delaware.</p></li>
+    <li><time datetime="2026-09">Sep 2026</time><p>Started MindGrid, my senior project, with a team of six.</p></li>
     <li><time datetime="2026-08">Aug 2026</time><p>Presented “DarkChain” at IEEE PST 2026 in Ottawa, Ontario.</p></li>
     <li><time datetime="2026-07">July 2026</time><p>“Indexed and Inevictable” was accepted to IEEE CNS 2026, which had a 27.3% acceptance rate.</p></li>
     <li><time datetime="2026-06">June 2026</time><p>“DarkChain” was accepted to IEEE PST 2026, which had a 23.3% acceptance rate.</p></li>
@@ -517,6 +529,32 @@ body{padding-bottom:var(--barh)}
           <summary>Abstract</summary>
           <p>The permanence that gives public blockchains their value also makes them attractive hosts for material that should not exist anywhere permanently. Researchers have shown for nearly a decade that arbitrary data, including illegal content, can be embedded into Bitcoin transactions, yet no enforcement action has ever targeted the Bitcoin network as infrastructure. We argue that the deciding factor has been not presence but accessibility: extracting embedded content from Bitcoin requires uncommon expertise, and platforms have historically been targeted only once illegal material became easy to find and easy to retrieve. Ethereum’s smart contract layer removes that barrier in a way Bitcoin’s UTXO model never did. We present and empirically evaluate a three-tier on-chain framework (a registry, a manifest, and one or more storage contracts) that hosts arbitrary binary content of any MIME type inside Ethereum’s State Trie, where it persists under every current and proposed protocol upgrade. Any user, with no wallet, no gas, and no blockchain expertise, can resolve a human-readable tag and reconstruct a small file in well under one second; we measure a 1.177 MB file reconstructing end-to-end in roughly 15 seconds under a naive sequential retriever. We deploy and measure the framework on the Sepolia testnet, quantify the marginal cost of permanent storage at approximately $1.18 per kilobyte, and show why none of EIP-170, EIP-3860, EIP-4444, or EIP-4844 closes this surface. We then assess the candidate defenses and conclude that the resulting forced complicity of approximately 14,000 Ethereum full nodes is an unresolved security and legal exposure the protocol lacks the mechanisms to address.</p>
         </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="panel">
+  <h2>Projects</h2>
+  <div class="block" id="mindgrid">
+    <div class="entry project">
+      <div class="when">Fall 2026<span class="where">Rowan University Senior Project, team of six</span></div>
+      <div>
+        <h3>MindGrid</h3>
+        <p class="cite">Python, Django, SQLite, JavaScript, HTML, CSS</p>
+        <p class="todo-text">Describe MindGrid in your own words: what it is, who uses it, and why it matters.</p>
+        <p class="todo-text">Describe your role on the team in your own words.</p>
+        <h4>What I built</h4>
+        <ul class="built">
+          <li>The first version of every page and the grid game engine, scoring, and click replay in plain JavaScript</li>
+          <li>Scoring that counts wrong picks, leaves long pauses out of response time, keeps rounds cut off by the time limit, and gives a new pattern if the page is reloaded mid-round</li>
+          <li>The move of gameplay and scoring onto the Django backend, including saving cut-off and practice rounds, and letting an assessment finish even if the last save fails</li>
+          <li>Per-round accuracy charts and results downloads in CSV and Excel, split into sections</li>
+        </ul>
+        <div class="shots">
+          <figure><img src="img/mindgrid-accuracy.jpg" alt="MindGrid results page showing a line chart of accuracy for each of 15 rounds, with download buttons below" loading="lazy" width="800" height="510"><figcaption>Accuracy by round, with results downloads</figcaption></figure>
+          <figure><img src="img/mindgrid-replay.jpg" alt="MindGrid click replay showing a 5 by 5 grid with the patient's pointer path and a step list of timed clicks" loading="lazy" width="800" height="500"><figcaption>Click-by-click replay of a round</figcaption></figure>
+        </div>
       </div>
     </div>
   </div>
@@ -604,11 +642,11 @@ body{padding-bottom:var(--barh)}
     cText.value=DEFAULT.text;cBg.value=DEFAULT.bg;applyCustom();
   });
   var links=[].slice.call(document.querySelectorAll('.toc a'));
-  links.forEach(function(l,i){if(i<3)l.setAttribute('aria-keyshortcuts',String(i+1));});
+  links.forEach(function(l,i){if(i<4)l.setAttribute('aria-keyshortcuts',String(i+1));});
   document.addEventListener('keydown',function(e){
     if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
     var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
-    var i='123'.indexOf(e.key);if(i<0||!links[i])return;
+    var i='1234'.indexOf(e.key);if(i<0||!links[i])return;
     e.preventDefault();links[i].click();var k=links[i].querySelector('kbd');if(k){k.classList.add('pressed');setTimeout(function(){k.classList.remove('pressed');},160);}
   });
   var sections=[].slice.call(document.querySelectorAll('main > section'));
@@ -808,6 +846,7 @@ body{padding-bottom:var(--barh)}
     document.body.appendChild(bar);
     var status=bar.querySelector('.status'), dirty=false;
     function markDirty(){dirty=true;status.textContent='Unsaved changes';status.className='status dirty';}
+    document.addEventListener('input',function(e){var tt=e.target&&e.target.closest&&e.target.closest('.todo-text');if(tt)tt.classList.remove('todo-text');});
     document.addEventListener('input',function(){var a=document.querySelector('.todo-award');if(a&&a.textContent.trim()!=='List your awards here, one per line.')a.classList.remove('todo-award');});
     document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('[contenteditable="true"]'))markDirty();});
 
